@@ -77,7 +77,7 @@ export default function PrivacyPolicy() {
         {
           id: 'cookies',
           h: 'Cookies',
-          body: <p>We use cookies and similar storage to keep you signed in, remember your settings and understand how the site is used. You can clear or block cookies in your browser, but you may then need to sign in again and some features may not work.</p>,
+          body: <p>We use cookies and similar storage to keep you signed in, remember your settings and understand how the site is used. To understand how the site is used, we use Google Analytics through Google Tag Manager, which sets its own cookies and shares usage data (such as pages visited and device type) with Google. You can clear or block cookies in your browser, but you may then need to sign in again and some features may not work.</p>,
         },
         {
           id: 'keep',
