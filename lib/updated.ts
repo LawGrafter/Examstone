@@ -16,6 +16,7 @@ export const UPDATED: Record<string, string> = {
   '/practice/letter-writing/': '2026-12-19',
   '/practice/precis-writing/': '2026-12-19',
   '/practice/comprehension/': '2026-12-19',
+  '/practice/translation/': '2026-12-19',
   '/about/': '2026-12-19',
   '/blog/': '2026-12-19',
   '/contact/': '2026-12-19',
