@@ -3,8 +3,7 @@ import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { withSocial } from '@/lib/social'
-import { SITE, appLink } from '@/lib/site'
-import { EXAMS } from '@/lib/exams'
+import { SITE, appLink, whatsappLink } from '@/lib/site'
 import { UPDATED, REVIEWER, shortDate } from '@/lib/updated'
 
 /*
@@ -57,17 +56,30 @@ const STEPS = [
   ['Track and repeat', 'Watch your section scores and rank. Retake tests until the weak sections stop being weak.'],
 ]
 
-const MOCK_EXAMS = EXAMS.filter((e) => e.includes.includes('Mock tests'))
+/** Mock test categories in the app, sold one by one. Update counts as tests are added. */
+const CATEGORY_PRICE = 99
+const CATEGORIES: { name: string; tests?: number; topics?: number; tone: string }[] = [
+  { name: 'Allahabad High Court PS', tests: 286, topics: 22, tone: 'green' },
+  { name: 'Patna High Court Stenographer', tests: 42, topics: 5, tone: 'blue' },
+  { name: 'SSC & Other Exams', tests: 17, topics: 7, tone: 'violet' },
+  { name: 'Delhi High Court JJA', tests: 9, topics: 3, tone: 'amber' },
+  { name: 'Allahabad High Court RO/ARO', tests: 13, topics: 1, tone: 'red' },
+  // Supreme Court has 15 tests in 2 topics in total; add each post's count when known.
+  { name: 'Supreme Court Personal Assistant', tone: 'teal' },
+  { name: 'Supreme Court JCA', tone: 'navy' },
+]
+/** All tests across categories, including the 15 Supreme Court tests. */
+const TOTAL_TESTS = CATEGORIES.reduce((n, c) => n + (c.tests ?? 0), 0) + 15
 
 const FAQS: [string, string][] = [
   ['Are Examstone mock tests in the TCS iON interface?', 'Yes. The test screen follows the TCS iON layout used in court recruitment exams: the question panel, the numbered palette with five answer statuses, section tabs, Save & Next and Mark for review.'],
   ['Can I take mock tests in Hindi?', 'Yes. You can switch the question language between English and Hindi at any time during the test.'],
-  ['Which exams have mock tests on Examstone?', `Mock tests are available for ${MOCK_EXAMS.map((e) => e.label + (e.status === 'soon' ? ' (coming soon)' : '')).join(', ')}. Each exam has full-length tests and topic-wise tests.`],
+  ['Which exams have mock tests on Examstone?', `There are ${CATEGORIES.length} categories: ${CATEGORIES.map((c) => c.name).join(', ')}. Together they have more than ${TOTAL_TESTS} timed tests, split into topics.`],
   ['Is there negative marking in the mock tests?', 'Only where your exam has it. Each test follows its exam’s marking scheme, and your result shows any marks cut for wrong answers.'],
   ['Can I pause a mock test?', 'Yes. Paused tests keep your answers and stop the clock, and you can continue them later from the Paused tests list.'],
   ['What do I get after submitting a test?', 'Your score, accuracy and time, a section-wise breakdown, an answer map, a full revision of every question with the correct answer, and your rank on the leaderboard.'],
   ['How do the AI explanations work?', 'Any question you got wrong is saved in Your mistakes. From there you can ask for an explanation of the question and its correct answer. Explanations use AI credits, and a credit is only used if the explanation is generated.'],
-  ['Are the mock tests free?', 'Registration is free. Full mock tests come with an exam pass, which starts at ₹299 for one month with no auto-renewal.'],
+  ['How much do the mock tests cost?', `Registration is free. Each mock test category costs ₹${CATEGORY_PRICE} a month, so you pay only for the exam you are preparing for. One payment, no auto-renewal.`],
 ]
 
 const PAL: [number, string][] = [
@@ -119,7 +131,7 @@ export default function MockTestsPage() {
               <p className="xp-lede">Full-length and topic-wise tests in the real TCS iON interface, in English and हिन्दी. Section-wise analysis, a full revision and AI explanations after every attempt.</p>
               <div className="xp-status">
                 <span className="st done">Real TCS iON layout</span>
-                <span className="st next">Full-length and topic-wise</span>
+                <span className="st next">₹{CATEGORY_PRICE} a month per category</span>
               </div>
               <p className="xp-byline">Reviewed by the {REVIEWER} · Updated <time dateTime={UPDATED[PATH]}>{shortDate(UPDATED[PATH])}</time></p>
               <div className="xp-ctas">
@@ -129,8 +141,8 @@ export default function MockTestsPage() {
               <dl className="xp-kpis">
                 <div><dt>Answer statuses</dt><dd>5</dd></div>
                 <div><dt>Languages</dt><dd>2</dd></div>
-                <div><dt>Exams</dt><dd>{MOCK_EXAMS.length}</dd></div>
-                <div><dt>Passes from</dt><dd>₹299</dd></div>
+                <div><dt>Mock tests</dt><dd>{TOTAL_TESTS}+</dd></div>
+                <div><dt>Per category</dt><dd>₹{CATEGORY_PRICE}</dd></div>
               </dl>
             </div>
 
@@ -215,22 +227,37 @@ export default function MockTestsPage() {
           </div>
         </section>
 
-        {/* 5. Exams */}
-        <section className="xp-sec xp-mist">
+        {/* 5. Categories */}
+        <section className="xp-sec xp-mist" id="categories">
           <div className="wrap">
-            <h2 className="sec-h">Exams with mock tests</h2>
-            <p className="sec-sub">Each exam has full-length tests on its own pattern, plus topic-wise tests for every subject in the syllabus.</p>
-            <ul className="mt-exams">
-              {MOCK_EXAMS.map((e) => (
-                <li key={e.slug}>
-                  <Link href={`/exams/${e.slug}/`}>
-                    <small>{e.court}</small>
-                    <b>{e.label}</b>
-                    <em className={e.status}>{e.status === 'live' ? (e.prices ? `From ₹${e.prices[0]}` : 'Live') : 'Coming soon'}</em>
-                  </Link>
+            <h2 className="sec-h">Exam categories available</h2>
+            <p className="sec-sub">{TOTAL_TESTS}+ timed mock tests across {CATEGORIES.length} categories, each split into topics. Unlock only the category you need, at ₹{CATEGORY_PRICE} a month.</p>
+            <ul className="mc-grid">
+              {CATEGORIES.map((c) => (
+                <li key={c.name} className={`mc mc-${c.tone}`}>
+                  <a href={appLink('/signup')}>
+                    <span className="mc-top">
+                      <span className="mc-ic" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={c.name.startsWith('SSC') ? 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5' : 'M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-7 10 7z'} /></svg>
+                      </span>
+                      <span className="mc-price"><b>₹{CATEGORY_PRICE}</b>/month</span>
+                    </span>
+                    <b className="mc-name">{c.name}</b>
+                    <span className="mc-meta">{c.tests ? <><i>{c.tests} tests</i><i>{c.topics} {c.topics === 1 ? 'topic' : 'topics'}</i></> : <i>Topic-wise timed tests</i>}</span>
+                    <span className="mc-go">Register to unlock</span>
+                  </a>
                 </li>
               ))}
+              <li className="mc mc-soon">
+                <a href={whatsappLink('Hi, which mock test categories are coming next on Examstone?')}>
+                  <span className="mc-top"><span className="mc-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg></span></span>
+                  <b className="mc-name">More categories coming</b>
+                  <span className="mc-meta"><i>Tell us your exam and we will prioritise it</i></span>
+                  <span className="mc-go">Suggest an exam</span>
+                </a>
+              </li>
             </ul>
+            <p className="xp-small">Test counts as on {shortDate(UPDATED[PATH])}; new tests are added regularly. The Allahabad High Court RO/ARO exam pass already includes the RO/ARO mock tests.</p>
           </div>
         </section>
 
@@ -273,7 +300,7 @@ export default function MockTestsPage() {
           <div className="wrap">
             <div>
               <h2>Sit your first mock test today.</h2>
-              <p>Registration is free. Passes from ₹299, no auto-renewal.</p>
+              <p>Registration is free. Mock test categories from ₹{CATEGORY_PRICE} a month, no auto-renewal.</p>
             </div>
             <a className="btn btn-sun" href={appLink('/signup')}>Register for free</a>
           </div>
