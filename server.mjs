@@ -21,6 +21,7 @@ import { join, extname, normalize } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { fileURLToPath } from 'node:url'
 import nodemailer from 'nodemailer'
+import { normalizeMobile, emailProblem } from './lib/contact-rules.mjs'
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), 'out')
 const PORT = Number(process.env.PORT) || 3000
@@ -124,8 +125,8 @@ async function deliverContact(msg) {
   if (nylasReady() || mailer) {
     const when = new Date(msg.at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })
     const to = process.env.CONTACT_TO || 'info@rapidsteno.com'
-    const subject = `Examstone contact form: ${msg.name}`
-    const mailHtml = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#14213D"><h2 style="margin:0 0 12px">New message from examstone.com</h2><table cellpadding="6" style="border-collapse:collapse"><tr><td style="color:#5B6A92">Name</td><td><b>${esc(msg.name)}</b></td></tr><tr><td style="color:#5B6A92">Email</td><td><a href="mailto:${esc(msg.email)}">${esc(msg.email)}</a></td></tr><tr><td style="color:#5B6A92">Mobile</td><td>${esc(msg.phone || '-')}</td></tr><tr><td style="color:#5B6A92">Sent</td><td>${esc(when)} IST</td></tr></table><p style="margin:16px 0 6px;color:#5B6A92">Message</p><div style="padding:14px 16px;background:#F4F6FB;border-left:3px solid #F59E0B;white-space:pre-wrap">${esc(msg.message)}</div><p style="color:#8F9CC0;font-size:13px">Reply to this email to answer the student directly.</p></div>`
+    const subject = `Examstone contact form: ${msg.topic ? msg.topic + ' - ' : ''}${msg.name}`
+    const mailHtml = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#14213D"><h2 style="margin:0 0 12px">New message from examstone.com</h2><table cellpadding="6" style="border-collapse:collapse"><tr><td style="color:#5B6A92">Name</td><td><b>${esc(msg.name)}</b></td></tr><tr><td style="color:#5B6A92">Email</td><td><a href="mailto:${esc(msg.email)}">${esc(msg.email)}</a></td></tr><tr><td style="color:#5B6A92">Mobile</td><td><a href="https://wa.me/91${esc(msg.phone.replace(/\D/g, '').slice(-10))}">${esc(msg.phone || '-')}</a> (WhatsApp)</td></tr><tr><td style="color:#5B6A92">Topic</td><td>${esc(msg.topic || '-')}</td></tr><tr><td style="color:#5B6A92">Sent</td><td>${esc(when)} IST</td></tr></table><p style="margin:16px 0 6px;color:#5B6A92">Message</p><div style="padding:14px 16px;background:#F4F6FB;border-left:3px solid #F59E0B;white-space:pre-wrap">${esc(msg.message)}</div><p style="color:#8F9CC0;font-size:13px">Reply to this email to answer the student directly.</p></div>`
     if (nylasReady()) {
       jobs.push(sendViaNylas({ to, replyTo: { email: msg.email, name: msg.name.replace(/"/g, '') }, subject, html: mailHtml }))
     } else jobs.push(mailer.sendMail({
@@ -133,7 +134,7 @@ async function deliverContact(msg) {
       to,
       replyTo: `"${msg.name.replace(/"/g, '')}" <${msg.email}>`,
       subject,
-      text: `Name: ${msg.name}\nEmail: ${msg.email}\nMobile: ${msg.phone || '-'}\nSent: ${when} IST\n\n${msg.message}\n\nReply to this email to answer the student.`,
+      text: `Name: ${msg.name}\nEmail: ${msg.email}\nMobile: ${msg.phone || '-'}\nTopic: ${msg.topic || '-'}\nSent: ${when} IST\n\n${msg.message}\n\nReply to this email to answer the student.`,
       html: mailHtml,
     }))
   }
@@ -149,24 +150,31 @@ async function deliverContact(msg) {
 }
 
 async function handleContact(req, res) {
+  let back = null
   try {
     const f = new URLSearchParams(await readBody(req))
+    const mobile = normalizeMobile(f.get('phone'))
+    const email = (f.get('email') || '').trim().slice(0, 254)
     const msg = {
       name: (f.get('name') || '').trim().slice(0, 120),
-      email: (f.get('email') || '').trim().slice(0, 200),
-      phone: (f.get('phone') || '').trim().slice(0, 30),
+      email,
+      phone: mobile ? `+91 ${mobile.slice(0, 5)} ${mobile.slice(5)}` : '',
+      topic: (f.get('topic') || '').trim().slice(0, 80),
       message: (f.get('message') || '').trim().slice(0, 5000),
       at: new Date().toISOString(),
     }
-    // Honeypot field filled in, or required fields missing: treat as spam, show the thanks page anyway.
-    // Reply at once; email delivery runs in the background so the visitor never waits on it.
-    if (!f.get('company') && msg.name && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(msg.email) && msg.message) {
+    if (f.get('company')) {
+      // Honeypot filled in: a bot. Show the thanks page and send nothing.
+    } else if (!mobile) back = 'phone'
+    else if (emailProblem(email)) back = 'email'
+    else if (msg.name.length >= 2 && msg.message) {
+      // Reply at once; email delivery runs in the background so the visitor never waits on it.
       deliverContact(msg).catch((e) => console.error('[contact] delivery error:', e?.message || e))
     }
   } catch (e) {
     console.error('[contact] bad request:', e.message)
   }
-  redirect(res, 303, '/contact/thanks/')
+  redirect(res, 303, back ? `/contact/?error=${back}#message` : '/contact/thanks/')
 }
 
 const server = createServer(async (req, res) => {

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import ContactForm from '@/components/ContactForm'
 import { SITE, whatsappLink } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -70,22 +71,7 @@ export default function Contact() {
           </ul>
 
           <div className="ct-grid">
-            <form className="ct-form" name="contact" method="POST" action="/contact/thanks/">
-              <input type="hidden" name="form-name" value="contact" />
-              <p className="ct-hp"><label>Leave this empty <input name="company" tabIndex={-1} autoComplete="off" /></label></p>
-              <h2>Send us a message</h2>
-              <div className="ct-row">
-                <label>Your name<input name="name" required autoComplete="name" /></label>
-                <label>Mobile number<input name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="Optional" /></label>
-              </div>
-              <label>Email<input name="email" type="email" required autoComplete="email" /></label>
-              <label>Topic
-                <select name="topic" defaultValue={TOPICS[0]}>{TOPICS.map((t) => <option key={t}>{t}</option>)}</select>
-              </label>
-              <label>Message<textarea name="message" rows={5} required placeholder="For payments, include the payment ID from your receipt." /></label>
-              <button className="btn btn-sun" type="submit">Send message</button>
-              <p className="ct-note">By sending, you agree to our <Link href="/privacy-policy/">privacy policy</Link>. We use your details only to reply.</p>
-            </form>
+            <ContactForm topics={TOPICS} />
 
             <aside className="ct-side">
               <div className="ct-box">
