@@ -793,7 +793,7 @@ footer{background:#0F1A33;color:#9FADD0;padding:60px 0 34px;font-size:14px}
 .ct-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;padding:40px 0 110px;align-items:start}
 .ct-form{background:#fff;border:1px solid #E1E6F2;border-radius:18px;padding:30px 32px;display:grid;gap:16px}
 .ct-form h2,.ct-box h2{font-family:var(--display);font-weight:600;font-size:21px;letter-spacing:-.3px}
-.ct-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ct-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 .ct-form label{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--ink)}
 .ct-form input,.ct-form select,.ct-form textarea{font:inherit;font-size:15px;font-weight:400;color:var(--ink);background:var(--mist);border:1.5px solid #DCE3F3;border-radius:10px;padding:11px 13px;transition:border-color .2s,background .2s}
 .ct-form textarea{resize:vertical;min-height:120px}
