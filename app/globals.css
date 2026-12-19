@@ -1173,7 +1173,7 @@ footer{background:#0F1A33;color:#9FADD0;padding:60px 0 34px;font-size:14px}
 .mc-name{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.25;padding:20px 22px 0}
 .mc-meta{display:flex;gap:16px;padding:8px 22px 22px;font-size:14px;color:var(--ink-3)}
 .mc-meta i{font-style:normal}
-.mc-meta i:first-child{font-weight:600;color:var(--ink-2)}
+.mc-meta i{line-height:1.55;font-size:14.5px;color:var(--ink-2)}
 .mc-go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-top:1px solid #EEF1F7;font-weight:600;font-size:15px;color:var(--c)}
 .mc-go::after{content:"";width:34px;height:34px;border-radius:50%;background:var(--c) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12h14M13 6l6 6-6 6'/></svg>") center/16px no-repeat;transition:transform .25s}
 .mc a:hover .mc-go::after{transform:translateX(4px)}
