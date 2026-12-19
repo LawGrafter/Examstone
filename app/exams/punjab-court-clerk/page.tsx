@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { withSocial } from '@/lib/social'
 import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
@@ -87,13 +88,12 @@ const FAQS: [string, string][] = [
   ['Is Examstone connected to the SSSC or the High Court?', 'No. Examstone is an independent practice platform run by Atvicon Technologies. Always confirm dates and rules on sssc.gov.in.'],
 ]
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: 'Punjab Court Clerk 2026: Exam Pattern, Syllabus',
   description:
     'Punjab Court Clerk 2026 (SSSC, 1,270 posts): 100-mark CBT pattern, typed English part, syllabus, salary and eligibility. Practise with AI marking.',
   alternates: { canonical: `/exams/${SLUG}/` },
-  openGraph: { title: 'Punjab Court Clerk 2026 preparation', url: URL, images: ['/og.png'] },
-}
+}, '/exams/punjab-court-clerk/', 'article')
 
 export default function PunjabClerkPage() {
   const total = CBT.reduce((a, m) => a + m.marks, 0)

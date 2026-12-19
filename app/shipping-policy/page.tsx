@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
+import { withSocial } from '@/lib/social'
 import LegalPage from '@/components/LegalPage'
 import { SITE, whatsappLink } from '@/lib/site'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: 'Shipping and Delivery Policy',
   description: 'Examstone sells only digital access. Passes and credits are added to your account instantly after payment. Nothing is shipped.',
   alternates: { canonical: '/shipping-policy/' },
-}
+}, '/shipping-policy/')
 
 export default function ShippingPolicy() {
   return (

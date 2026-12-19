@@ -1,15 +1,16 @@
 import type { Metadata } from 'next'
+import { withSocial } from '@/lib/social'
 import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { SITE } from '@/lib/site'
 import { EXAMS } from '@/lib/exams'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: 'Court Exam Guides and Descriptive Paper Tips',
   description: 'Exam guides, patterns and preparation tips for court and government exams: essay, précis, letter, comprehension and translation.',
   alternates: { canonical: '/blog/' },
-}
+}, '/blog/')
 
 /** Topics planned for the blog. Replace with real posts as they are published. */
 const UPCOMING = [

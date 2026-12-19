@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
+import { withSocial } from '@/lib/social'
 import LegalPage from '@/components/LegalPage'
 import { SITE } from '@/lib/site'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: 'Privacy Policy',
   description: 'How Examstone (Atvicon Technologies) collects, uses and protects your personal data, and your rights under Indian law.',
   alternates: { canonical: '/privacy-policy/' },
-}
+}, '/privacy-policy/')
 
 export default function PrivacyPolicy() {
   return (

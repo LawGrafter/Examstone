@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { withSocial } from '@/lib/social'
 import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
@@ -110,13 +111,12 @@ const FAQS: [string, string][] = [
   ['Is Examstone connected to DSSSB or the Delhi District Courts?', 'No. Examstone is an independent practice platform run by Atvicon Technologies. Examstone covers Tier I and Tier II; it does not provide shorthand or typing practice. Always confirm dates and rules on dsssb.delhi.gov.in.'],
 ]
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: 'DSSSB District Court 2026: SPA, PA, JJA Pattern',
   description:
     'DSSSB Advt 04/2026: 27 SPA, 206 PA and 174 JJA posts in Delhi District Courts. Tier I and Tier II pattern, salary, eligibility and AI-marked practice.',
   alternates: { canonical: `/exams/${SLUG}/` },
-  openGraph: { title: 'DSSSB Delhi District Courts SPA/PA/JJA 2026 preparation', url: URL, images: ['/og.png'] },
-}
+}, '/exams/dsssb-delhi-district-courts/', 'article')
 
 function Tier2Block({ t }: { t: (typeof TIER2)['pa'] }) {
   return (

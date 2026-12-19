@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import { SHARE_IMAGE } from '@/lib/social'
 import Script from 'next/script'
 import { SITE } from '@/lib/site'
 // Fonts are self-hosted (no request to Google), which loads faster on mobile data.
@@ -22,8 +23,18 @@ export const metadata: Metadata = {
   },
   description:
     'Mock tests and AI-marked essay, précis, letter and translation for Allahabad HC RO/ARO, Delhi HC PA/SPA, DSSSB SPA/PA/JJA and Punjab Court Clerk.',
-  openGraph: { type: 'website', siteName: SITE.name, locale: 'en_IN' },
-  twitter: { card: 'summary_large_image' },
+  openGraph: {
+    type: 'website', siteName: SITE.name, locale: 'en_IN', url: `${SITE.url}/`,
+    title: 'Court Exam Mock Tests and AI Answer Marking | Examstone',
+    description: 'Mock tests and AI-marked essay, précis, letter and translation for Allahabad HC RO/ARO, Delhi HC PA/SPA, DSSSB SPA/PA/JJA and Punjab Court Clerk.',
+    images: [SHARE_IMAGE],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Court Exam Mock Tests and AI Answer Marking | Examstone',
+    description: 'Mock tests and AI-marked essay, précis, letter and translation for Allahabad HC RO/ARO, Delhi HC PA/SPA, DSSSB SPA/PA/JJA and Punjab Court Clerk.',
+    images: [SHARE_IMAGE.url],
+  },
   applicationName: SITE.name,
   formatDetection: { telephone: false },
   alternates: { canonical: '/' },

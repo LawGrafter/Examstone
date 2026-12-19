@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { withSocial } from '@/lib/social'
 import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
@@ -110,13 +111,12 @@ const FAQS: [string, string][] = [
   ['Is Examstone connected to the Delhi High Court?', 'No. Examstone is an independent practice platform run by Atvicon Technologies. Examstone covers the descriptive paper; it does not provide shorthand or typing practice. Always confirm dates and rules on delhihighcourt.nic.in.'],
 ]
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: 'Delhi High Court PA SPA 2026 Exam Pattern',
   description:
     'Delhi High Court PA/SPA 2026: 150 posts, 4 stages, 100-mark descriptive paper, shorthand speeds and salary. Practise essay, letter and translation.',
   alternates: { canonical: `/exams/${SLUG}/` },
-  openGraph: { title: 'Delhi High Court PA/SPA 2026 preparation', url: URL, images: ['/og.png'] },
-}
+}, '/exams/delhi-high-court-pa-spa/', 'article')
 
 export default function DhcPaSpaPage() {
   const total = MAINS.reduce((a, m) => a + m.marks, 0)

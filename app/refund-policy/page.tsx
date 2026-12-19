@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
+import { withSocial } from '@/lib/social'
 import LegalPage from '@/components/LegalPage'
 import { SITE, whatsappLink } from '@/lib/site'
 import { GATEWAY_FEE_PERCENT } from '@/lib/exams'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: 'Refund and Cancellation Policy',
   description: `Examstone refund policy: ask within 24 hours of payment, refund started within 24 to 48 hours, ${GATEWAY_FEE_PERCENT}% payment charge deducted.`,
   alternates: { canonical: '/refund-policy/' },
-}
+}, '/refund-policy/')
 
 export default function RefundPolicy() {
   return (

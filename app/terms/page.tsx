@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
+import { withSocial } from '@/lib/social'
 import LegalPage from '@/components/LegalPage'
 import { SITE } from '@/lib/site'
 import { GATEWAY_FEE_PERCENT } from '@/lib/exams'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: 'Terms and Conditions',
   description: 'The terms for using Examstone, a brand of Atvicon Technologies: accounts, passes, payments, AI evaluation, acceptable use and liability.',
   alternates: { canonical: '/terms/' },
-}
+}, '/terms/')
 
 export default function Terms() {
   return (

@@ -1,15 +1,16 @@
 import type { Metadata } from 'next'
+import { withSocial } from '@/lib/social'
 import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import ContactForm from '@/components/ContactForm'
 import { SITE, whatsappLink } from '@/lib/site'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: 'Contact Us',
   description: `Contact Examstone: email ${SITE.email}, call or WhatsApp ${SITE.phone}. Help with passes, payments, refunds and your account.`,
   alternates: { canonical: '/contact/' },
-}
+}, '/contact/')
 
 const TOPICS = ['Buying a pass', 'Payment or refund', 'Login or account', 'Mock tests or AI marking', 'Something else']
 

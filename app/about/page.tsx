@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { withSocial } from '@/lib/social'
 import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
@@ -8,13 +9,12 @@ import { EXAMS } from '@/lib/exams'
 
 const URL = `${SITE.url}/about/`
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: { absolute: 'About Examstone: Mock Tests and AI Answer Marking' },
   description:
     'Examstone is an online practice platform for court exams: real-interface mock tests and AI marking of essay, précis, letter and translation.',
   alternates: { canonical: '/about/' },
-  openGraph: { title: 'About Examstone', url: URL, images: ['/og.png'] },
-}
+}, '/about/')
 
 const STEPS = [
   ['Choose your exam', 'Every paper follows the pattern and marking scheme of the exam you pick.'],

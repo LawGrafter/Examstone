@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { withSocial } from '@/lib/social'
 import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
@@ -101,13 +102,12 @@ const FAQS: [string, string][] = [
   ['Is Examstone connected to the Allahabad High Court?', 'No. Examstone is an independent practice platform run by Atvicon Technologies. Always confirm dates and rules on allahabadhighcourt.in.'],
 ]
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: 'Allahabad High Court RO ARO 2026 Exam Pattern',
   description:
     'Allahabad High Court RO/ARO 2026: 543 posts, 150-mark Mains pattern, syllabus, salary and eligibility. Practise mocks and get answers marked by AI.',
   alternates: { canonical: `/exams/${SLUG}/` },
-  openGraph: { title: 'Allahabad High Court RO/ARO 2026 preparation', url: URL, images: ['/og.png'] },
-}
+}, '/exams/allahabad-high-court-ro-aro/', 'article')
 
 export default function AhcRoAroPage() {
   const total = MAINS.reduce((a, m) => a + m.marks, 0)
