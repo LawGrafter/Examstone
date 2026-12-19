@@ -1297,3 +1297,23 @@ footer{background:#0F1A33;color:#9FADD0;padding:60px 0 34px;font-size:14px}
 .dd-good span{color:#6FDB9C}
 .dd-arrow{align-self:center;color:#F59E0B}
 @media (max-width:860px){.dd{grid-template-columns:1fr}.dd-sw{grid-template-columns:1fr}.dd-arrow{transform:rotate(90deg);justify-self:center}}
+
+/* ---------- Practice: comprehension ---------- */
+.cp-card{position:relative;align-self:center;background:#fff;color:#14213D;border-radius:18px;padding:22px 24px 20px;box-shadow:0 40px 80px -36px rgba(0,0,0,.65);transform:rotate(1.2deg);transition:transform .4s}
+.cp-card:hover{transform:rotate(0)}
+.cp-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cp-cat{font-size:12px;font-weight:600;color:#5B3FC4;background:#EEE9FD;border-radius:99px;padding:3px 10px}
+.cp-time{font-family:var(--display);font-weight:700;font-size:14px;color:#14213D;background:#FEF3DC;border-radius:8px;padding:3px 9px}
+.cp-pass{font-size:14.5px;line-height:1.75;color:var(--ink-2);margin:0 0 14px;padding:12px 14px;background:#F7F8FC;border-radius:12px;border-left:3px solid #2F5BEA}
+.cp-pass mark{background:rgba(33,132,74,.16);color:#14213D;border-bottom:2px solid #21844A;padding:0 2px}
+.cp-q{font-size:15px;margin:0 0 10px;color:#14213D}
+.cp-opts{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.cp-opts li{display:flex;align-items:center;gap:10px;font-size:14px;border:1px solid #E1E6F2;border-radius:10px;padding:8px 12px;color:var(--ink-2)}
+.cp-opts i{font-style:normal;font-weight:700;font-size:12px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#F4F6FB;color:#14213D;flex:none}
+.cp-opts li.ok{border-color:#21844A;background:#EAF6EF;color:#14213D;font-weight:600}.cp-opts li.ok i{background:#21844A;color:#fff}
+.cp-opts li.bad{border-color:#E5A0A8;background:#FDF1F2;text-decoration:line-through;text-decoration-color:#D63B4A}.cp-opts li.bad i{background:#D63B4A;color:#fff}
+.cp-note{position:absolute;right:-18px;top:286px;font-family:'Caveat',cursive;font-weight:700;font-size:24px;color:#21844A;transform:rotate(-6deg);background:#fff;padding:0 6px}
+.cp-pal{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:16px;padding-top:14px;border-top:1px dashed #D5DCEB}
+.cp-pal span{aspect-ratio:1;display:grid;place-items:center;border-radius:7px;font-size:12px;font-weight:700;color:#fff}
+.cp-pal .g{background:#21844A}.cp-pal .r{background:#D63B4A}.cp-pal .n{background:#C9D0DE;color:#14213D}
+@media (max-width:560px){.cp-note{position:static;display:block;margin-top:8px;padding:0}.cp-card{transform:none}}
