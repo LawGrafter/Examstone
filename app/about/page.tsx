@@ -4,7 +4,7 @@ import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Reviews from '@/components/Reviews'
-import { SITE, appLink } from '@/lib/site'
+import { SITE, SOCIAL, appLink } from '@/lib/site'
 import { EXAMS } from '@/lib/exams'
 
 const URL = `${SITE.url}/about/`
@@ -69,7 +69,7 @@ export default function About() {
         about: {
           '@type': 'Organization',
           name: SITE.name,
-          legalName: SITE.legalName,
+          legalName: SITE.legalName, sameAs: SOCIAL.map((x) => x.url),
           url: SITE.url,
           logo: `${SITE.url}/icon.svg`,
           email: SITE.email,

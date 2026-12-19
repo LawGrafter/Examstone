@@ -1081,3 +1081,8 @@ footer{background:#0F1A33;color:#9FADD0;padding:60px 0 34px;font-size:14px}
 .ct-form .ct-tel input:focus{background:transparent}
 .ct-tel.bad,.ct-form input.bad{border-color:#D64545;background:#FFF6F6}
 .ct-err{font-size:13px;font-weight:500;color:#B42318}
+
+/* Footer social links */
+.ft-social{list-style:none;display:flex;gap:10px;margin-top:20px}
+.ft-social a{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#C9D3EC;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);transition:background .2s,color .2s,transform .2s}
+.ft-social a:hover{background:var(--saffron);border-color:var(--saffron);color:#14213D;transform:translateY(-2px)}

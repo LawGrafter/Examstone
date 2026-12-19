@@ -4,7 +4,7 @@ import Footer from '@/components/Footer'
 import HomeEffects from '@/components/HomeEffects'
 import SeoBox from '@/components/SeoBox'
 import PassPrice from '@/components/PassPrice'
-import { SITE, appLink } from '@/lib/site'
+import { SITE, SOCIAL, appLink } from '@/lib/site'
 import { EXAMS, AI_CREDITS_FROM, GATEWAY_FEE_PERCENT } from '@/lib/exams'
 import { FAQS } from '@/lib/faqs'
 import Reviews from '@/components/Reviews'
@@ -15,7 +15,7 @@ export default function HomePage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, url: SITE.url, description: 'Examstone is an online practice platform for Indian court and government recruitment exams, with mock tests in the TCS iON interface and AI marking of essay, précis, letter, comprehension and Hindi–English translation answers.', logo: `${SITE.url}/icon-512.png`, image: `${SITE.url}/og.png`, email: SITE.email, telephone: `+${SITE.phoneRaw}`, legalName: SITE.legalName, taxID: SITE.gstin, areaServed: 'IN', contactPoint: [{ '@type': 'ContactPoint', telephone: `+${SITE.phoneRaw}`, email: SITE.email, contactType: 'customer support', availableLanguage: ['English', 'Hindi'] }] },
+      { '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, url: SITE.url, description: 'Examstone is an online practice platform for Indian court and government recruitment exams, with mock tests in the TCS iON interface and AI marking of essay, précis, letter, comprehension and Hindi–English translation answers.', logo: `${SITE.url}/icon-512.png`, image: `${SITE.url}/og.png`, email: SITE.email, telephone: `+${SITE.phoneRaw}`, legalName: SITE.legalName, sameAs: SOCIAL.map((x) => x.url), taxID: SITE.gstin, areaServed: 'IN', contactPoint: [{ '@type': 'ContactPoint', telephone: `+${SITE.phoneRaw}`, email: SITE.email, contactType: 'customer support', availableLanguage: ['English', 'Hindi'] }] },
       { '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, url: SITE.url, inLanguage: 'en-IN', publisher: { '@id': `${SITE.url}/#org` } },
       { '@type': 'FAQPage', mainEntity: FAQS.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ],

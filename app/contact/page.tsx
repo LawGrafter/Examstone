@@ -4,7 +4,7 @@ import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import ContactForm from '@/components/ContactForm'
-import { SITE, whatsappLink } from '@/lib/site'
+import { SITE, SOCIAL, whatsappLink } from '@/lib/site'
 
 export const metadata: Metadata = withSocial({
   title: 'Contact Us',
@@ -22,7 +22,7 @@ export default function Contact() {
     mainEntity: {
       '@type': 'Organization',
       name: SITE.name,
-      legalName: SITE.legalName,
+      legalName: SITE.legalName, sameAs: SOCIAL.map((x) => x.url),
       url: SITE.url,
       email: SITE.email,
       contactPoint: [{ '@type': 'ContactPoint', telephone: `+${SITE.phoneRaw}`, email: SITE.email, contactType: 'customer support', areaServed: 'IN', availableLanguage: ['English', 'Hindi'] }],

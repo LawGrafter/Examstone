@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Logo from '@/components/Logo'
-import { SITE, whatsappLink, appLink } from '@/lib/site'
+import { SITE, SOCIAL, whatsappLink, appLink } from '@/lib/site'
 import { EXAMS } from '@/lib/exams'
 import { PRACTICE_NAV } from '@/lib/nav'
 
@@ -9,6 +9,12 @@ const TRUST = [
   ['M3 12a9 9 0 1 0 3-6.7M3 4v4h4', '24-hour refund'],
   ['M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5', 'GST invoice'],
 ] as const
+
+
+const SOCIAL_ICONS: Record<string, string> = {
+  Instagram: 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm5 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm5.5-1.5h.01',
+  Facebook: 'M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5.5v3.5H8V21h3.5v-7.5H14l.5-3.5h-3V7.8c0-.9.5-1.3 1.3-1.3H15z',
+}
 
 export default function Footer() {
   return (
@@ -44,6 +50,15 @@ export default function Footer() {
               ))}
             </ul>
             <a className="btn btn-sun ft-cta" href={appLink('/signup')}>Register for free</a>
+            <ul className="ft-social" aria-label="Examstone on social media">
+              {SOCIAL.map((s) => (
+                <li key={s.name}>
+                  <a href={s.url} target="_blank" rel="noopener me" aria-label={`Examstone on ${s.name}`}>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={SOCIAL_ICONS[s.name]} /></svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div>

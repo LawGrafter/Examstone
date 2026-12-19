@@ -14,6 +14,12 @@ export const SITE = {
   tagline: 'Mock tests and AI-marked writing practice for court and government exams.',
 } as const
 
+/** Official social profiles. Shown in the footer and listed for Google as sameAs. Add new ones here. */
+export const SOCIAL = [
+  { name: 'Instagram', handle: '@examstone', url: 'https://www.instagram.com/examstone/' },
+  { name: 'Facebook', handle: 'Examstone', url: 'https://www.facebook.com/profile.php?id=61597535770735' },
+] as const
+
 export const appLink = (path: string) => `${SITE.appUrl}${path}`
 export const whatsappLink = (text?: string) =>
   `https://wa.me/${SITE.phoneRaw}${text ? `?text=${encodeURIComponent(text)}` : ''}`
