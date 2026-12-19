@@ -58,7 +58,7 @@ const STEPS = [
 ]
 
 /** Mock test categories in the app, sold one by one. */
-const CATEGORY_PRICE = 99
+const CATEGORY_PRICE = 149
 const CATEGORIES: { name: string; desc: string; tone: string }[] = [
   { name: 'Allahabad High Court PS', desc: 'Timed tests on the Allahabad High Court Personal Secretary pattern.', tone: 'green' },
   { name: 'Patna High Court Stenographer', desc: 'Objective paper practice for the Patna High Court Stenographer exam.', tone: 'blue' },

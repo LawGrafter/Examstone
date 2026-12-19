@@ -16,12 +16,12 @@ import { UPDATED, REVIEWER, shortDate } from '@/lib/updated'
 
 const PATH = '/practice/essay-writing/'
 const URL = `${SITE.url}${PATH}`
-const PRICE = 99
+const PRICE = 149
 
 export const metadata: Metadata = withSocial({
   title: 'Essay Writing Practice with AI Marking for Court Exams',
   description:
-    'Write exam-style essays and get them marked by AI on the RO/ARO or PA/SPA scheme in about a minute, with feedback, spelling checks and a model essay. ₹99 a month.',
+    'Write exam-style essays and get them marked by AI on the RO/ARO or PA/SPA scheme in about a minute, with feedback, spelling checks and a model essay. ₹149 a month.',
   alternates: { canonical: PATH },
 }, PATH)
 

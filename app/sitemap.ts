@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE.url}/exams/dsssb-delhi-district-courts/`, lastModified: UPDATED['/exams/dsssb-delhi-district-courts/'], changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE.url}/practice/mock-tests/`, lastModified: UPDATED['/practice/mock-tests/'], changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE.url}/practice/essay-writing/`, lastModified: UPDATED['/practice/essay-writing/'], changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${SITE.url}/practice/letter-writing/`, lastModified: UPDATED['/practice/letter-writing/'], changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE.url}/about/`, lastModified: UPDATED['/about/'], changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE.url}/blog/`, lastModified: UPDATED['/blog/'], changeFrequency: 'weekly', priority: 0.6 },
     { url: `${SITE.url}/contact/`, lastModified: UPDATED['/contact/'], changeFrequency: 'monthly', priority: 0.6 },
