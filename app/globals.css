@@ -1280,10 +1280,11 @@ footer{background:#0F1A33;color:#9FADD0;padding:60px 0 34px;font-size:14px}
 .dd-col ul{list-style:none;margin:0;padding:6px 24px 10px;flex:1}
 .dd-col li{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px dashed #E1E6F2}
 .dd-col li:last-child{border-bottom:0}
-.dd-ic{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:1px}
+.dd-ic{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;margin-top:1px}
+.dd-ic svg{display:block}
 .dd-do .dd-ic{background:#E3F4EA;color:#21844A}.dd-dont .dd-ic{background:#FBE3E6;color:#C23443}
 .dd-col li b{display:block;font-family:var(--display);font-weight:600;font-size:16px;color:var(--navy);line-height:1.35}
-.dd-col li span{display:block;font-size:14.5px;color:var(--ink-3);line-height:1.5;margin-top:2px}
+.dd-col li div > span{display:block;font-size:14.5px;color:var(--ink-3);line-height:1.5;margin-top:2px}
 .dd-swap{margin-top:20px;background:var(--navy);border-radius:20px;padding:24px 26px;color:#fff}
 .dd-sl{font-family:'Caveat',cursive;font-size:24px;color:#F59E0B;margin:0 0 12px;transform:rotate(-1deg)}
 .dd-sw{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch}
