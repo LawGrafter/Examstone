@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import Reviews from '@/components/Reviews'
 import { withSocial } from '@/lib/social'
 import { SITE, appLink, whatsappLink } from '@/lib/site'
 import { UPDATED, REVIEWER, shortDate } from '@/lib/updated'
@@ -279,6 +280,8 @@ export default function MockTestsPage() {
             </div>
           </div>
         </section>
+
+        <Reviews focus="Mock tests" title="What students say about the mock tests" />
 
         {/* 7. FAQ */}
         <section className="xp-sec xp-mist">
