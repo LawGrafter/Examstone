@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Logo from '@/components/Logo'
 import { useEffect, useRef, useState } from 'react'
 import { appLink, whatsappLink, SITE } from '@/lib/site'
 import { EXAMS } from '@/lib/exams'
@@ -57,7 +58,7 @@ export default function Header({ solid = false }: { solid?: boolean }) {
   return (
     <header ref={ref} className={`top${scrolled || open || drawer ? ' solid' : ''}${open ? ' menu-open' : ''}`}>
       <div className="wrap">
-        <Link prefetch={false} className="logo" href="/" aria-label="Examstone home" onClick={close}>examstone<b>.</b></Link>
+        <Link prefetch={false} className="logo" href="/" aria-label="Examstone home" onClick={close}><Logo height={30} /></Link>
 
         <nav className="nav" aria-label="Main">
           <ul className="nav-list">

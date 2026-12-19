@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Logo from '@/components/Logo'
 import { SITE, whatsappLink, appLink } from '@/lib/site'
 import { EXAMS } from '@/lib/exams'
 import { PRACTICE_NAV } from '@/lib/nav'
@@ -32,7 +33,7 @@ export default function Footer() {
 
         <div className="ft-grid">
           <div className="ft-brand">
-            <Link prefetch={false} className="logo" href="/">examstone<b>.</b></Link>
+            <Link prefetch={false} className="logo" href="/"><Logo height={34} /></Link>
             <p>{SITE.tagline}</p>
             <ul className="ft-trust">
               {TRUST.map(([d, t]) => (
