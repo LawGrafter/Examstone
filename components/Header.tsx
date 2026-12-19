@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import Logo from '@/components/Logo'
 import { useEffect, useRef, useState } from 'react'
-import { appLink, whatsappLink, SITE } from '@/lib/site'
+import { appLink, whatsappLink, SITE, SOCIAL, SOCIAL_ICONS } from '@/lib/site'
 import { EXAMS } from '@/lib/exams'
 import { PRACTICE_NAV } from '@/lib/nav'
 
@@ -132,6 +132,13 @@ export default function Header({ solid = false }: { solid?: boolean }) {
             <li><Link prefetch={false} className="nav-a" href="/contact/" onClick={close}>Contact</Link></li>
           </ul>
           <div className="nav-cta">
+            <span className="nav-social">
+              {SOCIAL.map((s) => (
+                <a key={s.name} href={s.url} target="_blank" rel="noopener me" aria-label={`Examstone on ${s.name}`}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={SOCIAL_ICONS[s.name]} /></svg>
+                </a>
+              ))}
+            </span>
             <a className="nav-a" href={appLink('/login')}>Log in</a>
             <a className="btn btn-sun" href={appLink('/signup')}>Register for free</a>
           </div>
@@ -164,6 +171,13 @@ export default function Header({ solid = false }: { solid?: boolean }) {
             <a className="btn btn-sun" href={appLink('/signup')}>Register for free</a>
             <a className="btn btn-line" href={appLink('/login')}>Log in</a>
           </div>
+          <span className="dr-social">
+              {SOCIAL.map((s) => (
+                <a key={s.name} href={s.url} target="_blank" rel="noopener me" aria-label={`Examstone on ${s.name}`}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={SOCIAL_ICONS[s.name]} /></svg>
+                </a>
+              ))}
+            </span>
           <p className="dr-help">Help: <a href={whatsappLink()}>{SITE.phone}</a></p>
         </div>
       </div>

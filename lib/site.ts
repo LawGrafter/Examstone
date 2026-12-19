@@ -20,6 +20,12 @@ export const SOCIAL = [
   { name: 'Facebook', handle: 'Examstone', url: 'https://www.facebook.com/profile.php?id=61597535770735' },
 ] as const
 
+/** 24px stroke icons for the social links. */
+export const SOCIAL_ICONS: Record<string, string> = {
+  Instagram: 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm5 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm5.5-1.5h.01',
+  Facebook: 'M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5.5v3.5H8V21h3.5v-7.5H14l.5-3.5h-3V7.8c0-.9.5-1.3 1.3-1.3H15z',
+}
+
 export const appLink = (path: string) => `${SITE.appUrl}${path}`
 export const whatsappLink = (text?: string) =>
   `https://wa.me/${SITE.phoneRaw}${text ? `?text=${encodeURIComponent(text)}` : ''}`
