@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 }
 
 /** Google Tag Manager container. Google Analytics (GA4) and other tags are managed inside GTM. */
-const GTM_ID = 'GTM-P4TF75MZ'
+const GTM_ID = 'GTM-5NFQQBFG'
 
 export const viewport: Viewport = { themeColor: '#14213D', width: 'device-width', initialScale: 1 }
 
