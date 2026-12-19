@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Reviews from '@/components/Reviews'
-import ExamsCovered from '@/components/ExamsCovered'
+import ExamsCovered, { EXAMS_ABOUT } from '@/components/ExamsCovered'
 import { withSocial } from '@/lib/social'
 import { SITE, appLink, whatsappLink } from '@/lib/site'
 import { UPDATED, REVIEWER, shortDate } from '@/lib/updated'
@@ -94,7 +94,7 @@ export default function MockTestsPage() {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
-          { '@type': 'ListItem', position: 2, name: 'Practice', item: `${SITE.url}/#stage1` },
+          { '@type': 'ListItem', position: 2, name: 'Practice', item: `${SITE.url}/practice/` },
           { '@type': 'ListItem', position: 3, name: 'Mock tests', item: URL },
         ],
       },
@@ -104,8 +104,18 @@ export default function MockTestsPage() {
         url: URL,
         name: 'Court exam mock tests in the TCS iON interface',
         dateModified: UPDATED[PATH],
+        inLanguage: 'en-IN',
+        isPartOf: { '@id': `${SITE.url}/#website` },
         publisher: { '@id': `${SITE.url}/#org` },
-        about: 'Online mock tests for Indian court recruitment exams',
+        about: EXAMS_ABOUT,
+      },
+      {
+        '@type': 'Product',
+        name: 'Examstone mock test category',
+        description: 'Full-length and topic-wise mock tests for one exam category in the TCS iON interface, in English and Hindi, with analysis and AI explanations.',
+        brand: { '@type': 'Brand', name: SITE.name },
+        image: `${SITE.url}/og.png`,
+        offers: { '@type': 'Offer', price: CATEGORY_PRICE, priceCurrency: 'INR', availability: 'https://schema.org/InStock', url: URL, seller: { '@id': `${SITE.url}/#org` } },
       },
       {
         '@type': 'FAQPage',
@@ -124,7 +134,7 @@ export default function MockTestsPage() {
           <div className="wrap xp-hero-grid">
             <div>
               <nav className="crumbs" aria-label="Breadcrumb">
-                <Link href="/">Home</Link><span aria-hidden="true">/</span><span>Practice</span><span aria-hidden="true">/</span><span>Mock tests</span>
+                <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/practice/">Practice</Link><span aria-hidden="true">/</span><span>Mock tests</span>
               </nav>
               <h1>Court exam mock tests that feel like exam day</h1>
               <p className="xp-lede">Full-length and topic-wise tests in the real TCS iON interface, in English and हिन्दी. Section-wise analysis, a full revision and AI explanations after every attempt.</p>

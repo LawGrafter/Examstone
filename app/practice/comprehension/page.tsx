@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Reviews from '@/components/Reviews'
-import ExamsCovered from '@/components/ExamsCovered'
+import ExamsCovered, { EXAMS_ABOUT } from '@/components/ExamsCovered'
 import DoDont from '@/components/DoDont'
 import { withSocial } from '@/lib/social'
 import { SITE, appLink } from '@/lib/site'
@@ -23,7 +23,7 @@ const PRICE = 149
 export const metadata: Metadata = withSocial({
   title: 'Reading Comprehension Practice for Court Exams',
   description:
-    'Practise English comprehension on legal and general passages. Timed objective questions, instant score and an explanation for every answer showing where it is in the passage. ₹149 a month.',
+    'Practise English comprehension on legal and general passages: timed questions, instant score and an explanation for every answer. ₹149 a month.',
   alternates: { canonical: PATH },
 }, PATH)
 
@@ -89,11 +89,11 @@ export default function ComprehensionPage() {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
-          { '@type': 'ListItem', position: 2, name: 'Practice', item: `${SITE.url}/practice/mock-tests/` },
+          { '@type': 'ListItem', position: 2, name: 'Practice', item: `${SITE.url}/practice/` },
           { '@type': 'ListItem', position: 3, name: 'Comprehension', item: URL },
         ],
       },
-      { '@type': 'WebPage', '@id': `${URL}#webpage`, url: URL, name: 'Reading comprehension practice', dateModified: UPDATED[PATH], publisher: { '@id': `${SITE.url}/#org` } },
+      { '@type': 'WebPage', '@id': `${URL}#webpage`, url: URL, name: 'Reading comprehension practice', dateModified: UPDATED[PATH], inLanguage: 'en-IN', isPartOf: { '@id': `${SITE.url}/#website` }, publisher: { '@id': `${SITE.url}/#org` }, about: EXAMS_ABOUT },
       { '@type': 'HowTo', name: 'How comprehension practice works on Examstone', step: STEPS.map(([n, d], i) => ({ '@type': 'HowToStep', position: i + 1, name: n, text: d })) },
       {
         '@type': 'Product',
@@ -101,7 +101,7 @@ export default function ComprehensionPage() {
         description: 'Timed English comprehension practice on legal and general passages, with explanations.',
         brand: { '@type': 'Brand', name: SITE.name },
         image: `${SITE.url}/og.png`,
-        offers: { '@type': 'Offer', price: PRICE, priceCurrency: 'INR', availability: 'https://schema.org/InStock', url: URL },
+        offers: { '@type': 'Offer', price: PRICE, priceCurrency: 'INR', availability: 'https://schema.org/InStock', url: URL, seller: { '@id': `${SITE.url}/#org` } },
       },
       { '@type': 'FAQPage', mainEntity: FAQS.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ],
@@ -117,7 +117,7 @@ export default function ComprehensionPage() {
           <div className="wrap xp-hero-grid">
             <div>
               <nav className="crumbs" aria-label="Breadcrumb">
-                <Link href="/">Home</Link><span aria-hidden="true">/</span><span>Practice</span><span aria-hidden="true">/</span><span>Comprehension</span>
+                <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/practice/">Practice</Link><span aria-hidden="true">/</span><span>Comprehension</span>
               </nav>
               <h1>Comprehension practice that shows where every answer is</h1>
               <p className="xp-lede">Read a legal or general passage, answer timed objective questions, and see your score at once. Every question comes with the correct answer and the line in the passage that proves it.</p>

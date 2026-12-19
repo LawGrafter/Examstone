@@ -17,6 +17,9 @@ export const EXAMS_COVERED = [
   'Other High Court and District Court recruitments',
 ] as const
 
+/** For JSON-LD: the exams a page is relevant to (WebPage.about). */
+export const EXAMS_ABOUT = EXAMS_COVERED.map((name) => ({ '@type': 'Thing', name }))
+
 export default function ExamsCovered({ practice }: { practice: string }) {
   return (
     <section className="xp-sec ec" aria-labelledby="ec-h">

@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Reviews from '@/components/Reviews'
-import ExamsCovered from '@/components/ExamsCovered'
+import ExamsCovered, { EXAMS_ABOUT } from '@/components/ExamsCovered'
 import DoDont from '@/components/DoDont'
 import { withSocial } from '@/lib/social'
 import { SITE, appLink } from '@/lib/site'
@@ -22,7 +22,7 @@ const PRICE = 149
 export const metadata: Metadata = withSocial({
   title: 'Official Letter Writing Practice with AI Marking',
   description:
-    'Practise official letters for court exams and get them marked by AI on format, tone, clarity, purpose and structure in about a minute, with a model letter. ₹149 a month.',
+    'Practise official letters and get them marked by AI on format, tone, clarity, purpose and structure in about a minute, with a model letter. ₹149 a month.',
   alternates: { canonical: PATH },
 }, PATH)
 
@@ -102,11 +102,11 @@ export default function LetterWritingPage() {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
-          { '@type': 'ListItem', position: 2, name: 'Practice', item: `${SITE.url}/practice/mock-tests/` },
+          { '@type': 'ListItem', position: 2, name: 'Practice', item: `${SITE.url}/practice/` },
           { '@type': 'ListItem', position: 3, name: 'Letter writing', item: URL },
         ],
       },
-      { '@type': 'WebPage', '@id': `${URL}#webpage`, url: URL, name: 'Official letter writing practice with AI marking', dateModified: UPDATED[PATH], publisher: { '@id': `${SITE.url}/#org` } },
+      { '@type': 'WebPage', '@id': `${URL}#webpage`, url: URL, name: 'Official letter writing practice with AI marking', dateModified: UPDATED[PATH], inLanguage: 'en-IN', isPartOf: { '@id': `${SITE.url}/#website` }, publisher: { '@id': `${SITE.url}/#org` }, about: EXAMS_ABOUT },
       {
         '@type': 'HowTo',
         name: 'How to write an official letter for a court exam',
@@ -118,7 +118,7 @@ export default function LetterWritingPage() {
         description: 'AI-marked official letter writing practice for court exams.',
         brand: { '@type': 'Brand', name: SITE.name },
         image: `${SITE.url}/og.png`,
-        offers: { '@type': 'Offer', price: PRICE, priceCurrency: 'INR', availability: 'https://schema.org/InStock', url: URL },
+        offers: { '@type': 'Offer', price: PRICE, priceCurrency: 'INR', availability: 'https://schema.org/InStock', url: URL, seller: { '@id': `${SITE.url}/#org` } },
       },
       { '@type': 'FAQPage', mainEntity: FAQS.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ],
@@ -134,7 +134,7 @@ export default function LetterWritingPage() {
           <div className="wrap xp-hero-grid">
             <div>
               <nav className="crumbs" aria-label="Breadcrumb">
-                <Link href="/">Home</Link><span aria-hidden="true">/</span><span>Practice</span><span aria-hidden="true">/</span><span>Letter writing</span>
+                <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/practice/">Practice</Link><span aria-hidden="true">/</span><span>Letter writing</span>
               </nav>
               <h1>Official letter writing, marked block by block</h1>
               <p className="xp-lede">Write a court or government letter on the clock and get it marked by AI on format, tone, clarity, purpose and structure in about a minute, with a model letter beside yours.</p>

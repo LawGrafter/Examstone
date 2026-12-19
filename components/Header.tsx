@@ -116,6 +116,7 @@ export default function Header({ solid = false }: { solid?: boolean }) {
                         </li>
                       ))}
                     </ul>
+                    <Link prefetch={false} className="ms-link mp-all" href="/practice/" onClick={close}>All practice sections</Link>
                   </div>
                   <aside className="mega-side mega-sheet">
                     <p className="sheet-score" aria-hidden="true">26/30</p>

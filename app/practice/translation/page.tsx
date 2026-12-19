@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Reviews from '@/components/Reviews'
-import ExamsCovered from '@/components/ExamsCovered'
+import ExamsCovered, { EXAMS_ABOUT } from '@/components/ExamsCovered'
 import DoDont from '@/components/DoDont'
 import TranslationDemo from '@/components/TranslationDemo'
 import { withSocial } from '@/lib/social'
@@ -24,9 +24,9 @@ const URL = `${SITE.url}${PATH}`
 const PRICE = 149
 
 export const metadata: Metadata = withSocial({
-  title: 'Hindi to English and English to Hindi Translation Practice',
+  title: 'Hindi–English Translation Practice with AI Marking',
   description:
-    'Practise legal and official translation both ways. AI marks meaning, grammar and legal terms, marks every wrong word in red and shows the correct translation. Tough legal words glossary included. ₹149 a month.',
+    'Practise Hindi to English and English to Hindi translation. AI marks meaning, grammar and legal terms and shows the correct translation. ₹149 a month.',
   alternates: { canonical: PATH },
 }, PATH)
 
@@ -109,11 +109,11 @@ export default function TranslationPage() {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
-          { '@type': 'ListItem', position: 2, name: 'Practice', item: `${SITE.url}/practice/mock-tests/` },
+          { '@type': 'ListItem', position: 2, name: 'Practice', item: `${SITE.url}/practice/` },
           { '@type': 'ListItem', position: 3, name: 'Translation', item: URL },
         ],
       },
-      { '@type': 'WebPage', '@id': `${URL}#webpage`, url: URL, name: 'Hindi and English translation practice', dateModified: UPDATED[PATH], publisher: { '@id': `${SITE.url}/#org` } },
+      { '@type': 'WebPage', '@id': `${URL}#webpage`, url: URL, name: 'Hindi and English translation practice', dateModified: UPDATED[PATH], inLanguage: 'en-IN', isPartOf: { '@id': `${SITE.url}/#website` }, publisher: { '@id': `${SITE.url}/#org` }, about: EXAMS_ABOUT },
       { '@type': 'HowTo', name: 'How translation practice works on Examstone', step: STEPS.map(([n, d], i) => ({ '@type': 'HowToStep', position: i + 1, name: n, text: d })) },
       {
         '@type': 'Product',
@@ -121,7 +121,7 @@ export default function TranslationPage() {
         description: 'AI-marked Hindi to English and English to Hindi translation practice for court and government exams.',
         brand: { '@type': 'Brand', name: SITE.name },
         image: `${SITE.url}/og.png`,
-        offers: { '@type': 'Offer', price: PRICE, priceCurrency: 'INR', availability: 'https://schema.org/InStock', url: URL },
+        offers: { '@type': 'Offer', price: PRICE, priceCurrency: 'INR', availability: 'https://schema.org/InStock', url: URL, seller: { '@id': `${SITE.url}/#org` } },
       },
       {
         '@type': 'DefinedTermSet',
@@ -142,7 +142,7 @@ export default function TranslationPage() {
           <div className="wrap xp-hero-grid">
             <div>
               <nav className="crumbs" aria-label="Breadcrumb">
-                <Link href="/">Home</Link><span aria-hidden="true">/</span><span>Practice</span><span aria-hidden="true">/</span><span>Translation</span>
+                <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/practice/">Practice</Link><span aria-hidden="true">/</span><span>Translation</span>
               </nav>
               <h1>Translation practice that catches every casual word</h1>
               <p className="xp-lede">Translate legal and official passages from Hindi to English or English to Hindi. AI marks meaning, grammar and legal terms in about a minute, marks every wrong word in red and shows the correct translation.</p>

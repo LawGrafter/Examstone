@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE.url}/exams/delhi-high-court-pa-spa/`, lastModified: UPDATED['/exams/delhi-high-court-pa-spa/'], changeFrequency: 'weekly', priority: 0.9 },
     { url: `${SITE.url}/exams/punjab-court-clerk/`, lastModified: UPDATED['/exams/punjab-court-clerk/'], changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE.url}/exams/dsssb-delhi-district-courts/`, lastModified: UPDATED['/exams/dsssb-delhi-district-courts/'], changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${SITE.url}/practice/`, lastModified: UPDATED['/practice/'], changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE.url}/practice/mock-tests/`, lastModified: UPDATED['/practice/mock-tests/'], changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE.url}/practice/essay-writing/`, lastModified: UPDATED['/practice/essay-writing/'], changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE.url}/practice/letter-writing/`, lastModified: UPDATED['/practice/letter-writing/'], changeFrequency: 'monthly', priority: 0.8 },

@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Reviews from '@/components/Reviews'
-import ExamsCovered from '@/components/ExamsCovered'
+import ExamsCovered, { EXAMS_ABOUT } from '@/components/ExamsCovered'
 import { withSocial } from '@/lib/social'
 import { SITE, appLink } from '@/lib/site'
 import { UPDATED, REVIEWER, shortDate } from '@/lib/updated'
@@ -20,7 +20,7 @@ const URL = `${SITE.url}${PATH}`
 const PRICE = 149
 
 export const metadata: Metadata = withSocial({
-  title: 'Essay Writing Practice with AI Marking for Court Exams',
+  title: 'Essay Writing Practice with AI Marking',
   description:
     'Write exam-style essays and get them marked by AI on your exam’s scheme in about a minute, with feedback, spelling checks and a model essay. ₹149 a month.',
   alternates: { canonical: PATH },
@@ -82,7 +82,7 @@ export default function EssayWritingPage() {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
-          { '@type': 'ListItem', position: 2, name: 'Practice', item: `${SITE.url}/practice/mock-tests/` },
+          { '@type': 'ListItem', position: 2, name: 'Practice', item: `${SITE.url}/practice/` },
           { '@type': 'ListItem', position: 3, name: 'Essay writing', item: URL },
         ],
       },
@@ -92,7 +92,10 @@ export default function EssayWritingPage() {
         url: URL,
         name: 'Essay writing practice with AI marking for court exams',
         dateModified: UPDATED[PATH],
+        inLanguage: 'en-IN',
+        isPartOf: { '@id': `${SITE.url}/#website` },
         publisher: { '@id': `${SITE.url}/#org` },
+        about: EXAMS_ABOUT,
       },
       {
         '@type': 'Product',
@@ -100,7 +103,7 @@ export default function EssayWritingPage() {
         description: 'AI-marked essay writing practice for court and government exams.',
         brand: { '@type': 'Brand', name: SITE.name },
         image: `${SITE.url}/og.png`,
-        offers: { '@type': 'Offer', price: PRICE, priceCurrency: 'INR', availability: 'https://schema.org/InStock', url: URL },
+        offers: { '@type': 'Offer', price: PRICE, priceCurrency: 'INR', availability: 'https://schema.org/InStock', url: URL, seller: { '@id': `${SITE.url}/#org` } },
       },
       {
         '@type': 'FAQPage',
@@ -119,7 +122,7 @@ export default function EssayWritingPage() {
           <div className="wrap xp-hero-grid">
             <div>
               <nav className="crumbs" aria-label="Breadcrumb">
-                <Link href="/">Home</Link><span aria-hidden="true">/</span><span>Practice</span><span aria-hidden="true">/</span><span>Essay writing</span>
+                <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/practice/">Practice</Link><span aria-hidden="true">/</span><span>Essay writing</span>
               </nav>
               <h1>Essay writing practice, marked like the exam</h1>
               <p className="xp-lede">Write an exam-style essay on the clock and get it marked by AI on your exam’s scheme in about a minute. Feedback on every criterion, spelling checks and a model essay to learn from.</p>

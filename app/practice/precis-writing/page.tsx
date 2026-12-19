@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Reviews from '@/components/Reviews'
-import ExamsCovered from '@/components/ExamsCovered'
+import ExamsCovered, { EXAMS_ABOUT } from '@/components/ExamsCovered'
 import DoDont from '@/components/DoDont'
 import { withSocial } from '@/lib/social'
 import { SITE, appLink } from '@/lib/site'
@@ -95,11 +95,11 @@ export default function PrecisWritingPage() {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
-          { '@type': 'ListItem', position: 2, name: 'Practice', item: `${SITE.url}/practice/mock-tests/` },
+          { '@type': 'ListItem', position: 2, name: 'Practice', item: `${SITE.url}/practice/` },
           { '@type': 'ListItem', position: 3, name: 'Précis writing', item: URL },
         ],
       },
-      { '@type': 'WebPage', '@id': `${URL}#webpage`, url: URL, name: 'Précis writing practice with AI marking', dateModified: UPDATED[PATH], publisher: { '@id': `${SITE.url}/#org` } },
+      { '@type': 'WebPage', '@id': `${URL}#webpage`, url: URL, name: 'Précis writing practice with AI marking', dateModified: UPDATED[PATH], inLanguage: 'en-IN', isPartOf: { '@id': `${SITE.url}/#website` }, publisher: { '@id': `${SITE.url}/#org` }, about: EXAMS_ABOUT },
       { '@type': 'HowTo', name: 'How to write a précis', step: HOW.map(([n, d], i) => ({ '@type': 'HowToStep', position: i + 1, name: n, text: d })) },
       {
         '@type': 'Product',
@@ -107,7 +107,7 @@ export default function PrecisWritingPage() {
         description: 'AI-marked précis writing practice for court and government exams.',
         brand: { '@type': 'Brand', name: SITE.name },
         image: `${SITE.url}/og.png`,
-        offers: { '@type': 'Offer', price: PRICE, priceCurrency: 'INR', availability: 'https://schema.org/InStock', url: URL },
+        offers: { '@type': 'Offer', price: PRICE, priceCurrency: 'INR', availability: 'https://schema.org/InStock', url: URL, seller: { '@id': `${SITE.url}/#org` } },
       },
       { '@type': 'FAQPage', mainEntity: FAQS.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ],
@@ -123,7 +123,7 @@ export default function PrecisWritingPage() {
           <div className="wrap xp-hero-grid">
             <div>
               <nav className="crumbs" aria-label="Breadcrumb">
-                <Link href="/">Home</Link><span aria-hidden="true">/</span><span>Practice</span><span aria-hidden="true">/</span><span>Précis writing</span>
+                <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/practice/">Practice</Link><span aria-hidden="true">/</span><span>Précis writing</span>
               </nav>
               <h1>Précis writing practice that catches every copied line</h1>
               <p className="xp-lede">Cut an exam-style passage to a third, in your own words, with a title. AI marks your main ideas, length, language and title in about a minute and shows you a model précis.</p>
