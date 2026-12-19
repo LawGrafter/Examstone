@@ -89,6 +89,9 @@ const mailer = process.env.SMTP_USER && process.env.SMTP_PASS
       port: Number(process.env.SMTP_PORT) || 587,
       secure: Number(process.env.SMTP_PORT) === 465,
       auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 20_000,
     })
   : null
 if (!mailer) console.warn('[contact] SMTP_USER / SMTP_PASS not set: contact messages will only be logged')
@@ -129,7 +132,10 @@ async function handleContact(req, res) {
       at: new Date().toISOString(),
     }
     // Honeypot field filled in, or required fields missing: treat as spam, show the thanks page anyway.
-    if (!f.get('company') && msg.name && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(msg.email) && msg.message) await deliverContact(msg)
+    // Reply at once; email delivery runs in the background so the visitor never waits on it.
+    if (!f.get('company') && msg.name && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(msg.email) && msg.message) {
+      deliverContact(msg).catch((e) => console.error('[contact] delivery error:', e?.message || e))
+    }
   } catch (e) {
     console.error('[contact] bad request:', e.message)
   }
