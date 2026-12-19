@@ -22,6 +22,7 @@ import { gzipSync } from 'node:zlib'
 import { fileURLToPath } from 'node:url'
 import nodemailer from 'nodemailer'
 import { normalizeMobile, emailProblem } from './lib/contact-rules.mjs'
+import { buildContactEmail } from './lib/contact-email.mjs'
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), 'out')
 const PORT = Number(process.env.PORT) || 3000
@@ -125,8 +126,7 @@ async function deliverContact(msg) {
   if (nylasReady() || mailer) {
     const when = new Date(msg.at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })
     const to = process.env.CONTACT_TO || 'info@rapidsteno.com'
-    const subject = `Examstone contact form: ${msg.topic ? msg.topic + ' - ' : ''}${msg.name}`
-    const mailHtml = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#14213D"><h2 style="margin:0 0 12px">New message from examstone.com</h2><table cellpadding="6" style="border-collapse:collapse"><tr><td style="color:#5B6A92">Name</td><td><b>${esc(msg.name)}</b></td></tr><tr><td style="color:#5B6A92">Email</td><td><a href="mailto:${esc(msg.email)}">${esc(msg.email)}</a></td></tr><tr><td style="color:#5B6A92">Mobile</td><td><a href="https://wa.me/91${esc(msg.phone.replace(/\D/g, '').slice(-10))}">${esc(msg.phone || '-')}</a> (WhatsApp)</td></tr><tr><td style="color:#5B6A92">Topic</td><td>${esc(msg.topic || '-')}</td></tr><tr><td style="color:#5B6A92">Sent</td><td>${esc(when)} IST</td></tr></table><p style="margin:16px 0 6px;color:#5B6A92">Message</p><div style="padding:14px 16px;background:#F4F6FB;border-left:3px solid #F59E0B;white-space:pre-wrap">${esc(msg.message)}</div><p style="color:#8F9CC0;font-size:13px">Reply to this email to answer the student directly.</p></div>`
+    const { subject, html: mailHtml, text: mailText } = buildContactEmail(msg, when)
     if (nylasReady()) {
       jobs.push(sendViaNylas({ to, replyTo: { email: msg.email, name: msg.name.replace(/"/g, '') }, subject, html: mailHtml }))
     } else jobs.push(mailer.sendMail({
@@ -134,7 +134,7 @@ async function deliverContact(msg) {
       to,
       replyTo: `"${msg.name.replace(/"/g, '')}" <${msg.email}>`,
       subject,
-      text: `Name: ${msg.name}\nEmail: ${msg.email}\nMobile: ${msg.phone || '-'}\nTopic: ${msg.topic || '-'}\nSent: ${when} IST\n\n${msg.message}\n\nReply to this email to answer the student.`,
+      text: mailText,
       html: mailHtml,
     }))
   }
