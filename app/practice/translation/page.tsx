@@ -5,6 +5,7 @@ import Footer from '@/components/Footer'
 import Reviews from '@/components/Reviews'
 import ExamsCovered from '@/components/ExamsCovered'
 import DoDont from '@/components/DoDont'
+import TranslationDemo from '@/components/TranslationDemo'
 import { withSocial } from '@/lib/social'
 import { SITE, appLink } from '@/lib/site'
 import { UPDATED, REVIEWER, shortDate } from '@/lib/updated'
@@ -45,7 +46,7 @@ const STEPS = [
 const WRITING = [
   { t: 'Both directions', d: 'Hindi to English and English to Hindi, each with its own passages and progress.', i: 'M4 7h13l-3-3M20 17H7l3 3' },
   { t: 'Topic-wise passages', d: 'Passages grouped by topic, written like the ones in the exam.', i: 'M4 5h7a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H4zM20 5h-6a3 3 0 0 0-3 3v11a2 2 0 0 1 2-2h4z' },
-  { t: 'Speak Hindi', d: 'Speak your translation and it turns into Hindi text. No Hindi keyboard needed.', i: 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3' },
+  { t: 'Speak Hindi', d: 'For English to Hindi, speak your translation and it turns into Hindi text. No Hindi keyboard needed.', i: 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3' },
   { t: 'Wrong-keyboard warning', d: 'If you start typing in the wrong language, you are told at once and shown how to switch.', i: 'M12 9v4M12 17h.01M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z' },
   { t: 'Word counter', d: 'Keep track of length, or hide the counter to practise without it.', i: 'M4 7V5h16v2M9 19h6M12 5v14' },
   { t: 'Exam timer', d: 'A countdown that submits your translation when time ends.', i: 'M12 8v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z' },
@@ -162,23 +163,7 @@ export default function TranslationPage() {
               </dl>
             </div>
 
-            <aside className="tr-card" aria-label="Example of a marked English to Hindi translation">
-              <div className="tr-top">
-                <span className="tr-dir">English <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg> Hindi</span>
-                <span className="tr-mic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3" /></svg>Speak Hindi</span>
-              </div>
-              <p className="tr-src">The accused was granted bail by the court, and the complainant was asked to appear as a witness.</p>
-              <p className="tr-yours" lang="hi">
-                न्यायालय द्वारा अभियुक्त को <span className="tr-err">बेल<em>जमानत</em></span> प्रदान की गई तथा परिवादी को <span className="tr-err">गवाह<em>साक्षी</em></span> के रूप में उपस्थित होने को कहा गया।
-              </p>
-              <span className="tr-note">Use the legal term</span>
-              <ul className="es-crit tr-crit">
-                <li><span>Meaning</span><b>10/10</b></li>
-                <li><span>Grammar</span><b>7/8</b></li>
-                <li><span>Legal words</span><b>4/7</b></li>
-              </ul>
-              <span className="es-score">21/25</span>
-            </aside>
+            <TranslationDemo />
           </div>
         </section>
 
@@ -315,11 +300,18 @@ export default function TranslationPage() {
             <DoDont
               dos={DOS}
               donts={DONTS}
-              swap={{
-                label: 'The same sentence, two ways',
-                bad: 'कोर्ट ने आरोपी को बेल दे दी।',
-                good: 'न्यायालय द्वारा अभियुक्त को जमानत प्रदान की गई।',
-              }}
+              swap={[
+                {
+                  label: 'English to Hindi, two ways',
+                  bad: 'कोर्ट ने आरोपी को बेल दे दी।',
+                  good: 'न्यायालय द्वारा अभियुक्त को जमानत प्रदान की गई।',
+                },
+                {
+                  label: 'Hindi to English, two ways',
+                  bad: 'The court gave bail to the accused man and told the complainer to come as witness.',
+                  good: 'The Court granted bail to the accused and directed the complainant to appear as a witness.',
+                },
+              ]}
             />
           </div>
         </section>

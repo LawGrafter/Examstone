@@ -1340,3 +1340,13 @@ footer{background:#0F1A33;color:#9FADD0;padding:60px 0 34px;font-size:14px}
 .tw-list b{font-family:'Noto Sans Devanagari',var(--body);font-size:19px;font-weight:600;color:#F59E0B}
 @media (max-width:980px){.tw-in{grid-template-columns:1fr;gap:24px}}
 @media (max-width:560px){.tw-list{grid-template-columns:1fr}.tr-card{transform:none}.tr-top{padding-right:0;flex-wrap:wrap}.tr-card{padding-top:38px}.tr-note{position:static;display:block}.tr-crit{grid-template-columns:1fr}}
+.dd-one + .dd-one{margin-top:22px;padding-top:20px;border-top:1px dashed rgba(255,255,255,.16)}
+.tr-seg{display:inline-flex;background:#F0F3FA;border-radius:99px;padding:3px;gap:2px}
+.tr-seg button{display:inline-flex;align-items:center;gap:5px;font:600 12.5px var(--body);color:var(--ink-3);background:none;border:0;border-radius:99px;padding:5px 11px;cursor:pointer;transition:background .2s,color .2s}
+.tr-seg button[aria-pressed="true"]{background:#2F5BEA;color:#fff;box-shadow:0 2px 6px -2px rgba(47,91,234,.6)}
+.tr-seg button:focus-visible{outline:2px solid #F59E0B;outline-offset:2px}
+.tr-src.hi{font-family:'Noto Sans Devanagari',var(--body);font-size:15px}
+.tr-yours:not(.hi){font-family:var(--body);font-size:15.5px}
+.tr-body{animation:trIn .35s ease}
+@keyframes trIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tr-body{animation:none}}
