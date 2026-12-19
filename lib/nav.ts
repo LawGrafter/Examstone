@@ -1,6 +1,6 @@
 /** Practice types shown in the header's Practice menu and the footer. Icons are 24px stroke paths. */
 export const PRACTICE_NAV = [
-  { title: 'Mock tests', desc: 'Full-length tests in the TCS iON interface', href: '/#stage1', icon: 'M4 5h16v14H4zM4 9h16M9 9v10' },
+  { title: 'Mock tests', desc: 'Full-length tests in the TCS iON interface', href: '/practice/mock-tests/', icon: 'M4 5h16v14H4zM4 9h16M9 9v10' },
   { title: 'Essay writing', desc: 'Marked on content, structure and language', href: '/#marking', icon: 'M4 20h4L19 9l-4-4L4 16zM14 6l4 4' },
   { title: 'Précis writing', desc: 'Word meter and copied-line check', href: '/#precis', icon: 'M5 6h14M5 10h14M5 14h8M5 18h5' },
   { title: 'Letter writing', desc: 'Official and formal letter formats', href: '/#letter', icon: 'M3 6h18v12H3zM3 7l9 6 9-6' },

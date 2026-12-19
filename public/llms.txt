@@ -17,6 +17,9 @@ Key facts:
 - [Punjab Court Clerk 2026](https://examstone.com/exams/punjab-court-clerk/): SSSC, 1,270 posts, 100-mark CBT with a typed English part (essay, letter, précis, Punjabi to English translation), computer test. Pass coming soon.
 - [DSSSB Delhi District Courts SPA/PA/JJA 2026](https://examstone.com/exams/dsssb-delhi-district-courts/): Advt 04/2026, 407 posts, Tier I MCQ, Tier II descriptive (essay, grammar, translation), skill test, interview. Pass coming soon.
 
+## Practice
+- [Mock tests](https://examstone.com/practice/mock-tests/): full-length and topic-wise tests in the TCS iON interface, English and Hindi, with section-wise analysis, revision, AI explanations and a leaderboard.
+
 ## Company
 - [About Examstone](https://examstone.com/about/): what the platform does, how AI marking works, FAQs.
 - [Contact](https://examstone.com/contact/): email, WhatsApp and phone.

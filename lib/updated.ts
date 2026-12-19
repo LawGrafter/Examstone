@@ -11,6 +11,7 @@ export const UPDATED: Record<string, string> = {
   '/exams/delhi-high-court-pa-spa/': '2026-12-19',
   '/exams/punjab-court-clerk/': '2026-12-19',
   '/exams/dsssb-delhi-district-courts/': '2026-12-19',
+  '/practice/mock-tests/': '2026-12-19',
   '/about/': '2026-12-19',
   '/blog/': '2026-12-19',
   '/contact/': '2026-12-19',
