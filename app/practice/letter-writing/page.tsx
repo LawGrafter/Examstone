@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Reviews from '@/components/Reviews'
+import ExamsCovered from '@/components/ExamsCovered'
 import { withSocial } from '@/lib/social'
 import { SITE, appLink } from '@/lib/site'
 import { UPDATED, REVIEWER, shortDate } from '@/lib/updated'
@@ -69,19 +70,14 @@ const PHRASES = {
   avoid: ['Contractions like I’m or can’t', 'Casual words like hi, thanks, ok', 'Long sentences with many ideas'],
 }
 
-const EXAMS_WITH_LETTER = [
-  { court: 'High Court of Delhi', name: 'Delhi High Court PA/SPA', marks: '15 marks in the 100-mark descriptive paper', slug: 'delhi-high-court-pa-spa' },
-  { court: 'Punjab & Haryana High Court (SSSC)', name: 'Punjab Court Clerk', marks: 'Letter in the typed English part of the written exam', slug: 'punjab-court-clerk' },
-]
-
 const FAQS: [string, string][] = [
   ['How is my letter marked on Examstone?', 'AI marks your letter on five criteria worth 3 marks each: format, official tone, clarity, purpose and structure, for a total of 15. You also get a format checklist and a model letter.'],
   ['What is the correct format of an official letter?', 'From (your address), Date, To (the officer’s designation and address), Subject, the salutation Respected Sir/Madam, a body of 2–3 short paragraphs, Thanking you, Yours faithfully, and your name. Each block goes on its own line, in this order.'],
-  ['Which exams have letter writing?', 'Letter writing is part of the Delhi High Court PA/SPA descriptive paper, where it carries 15 marks, and the Punjab Court Clerk written exam. It also appears in many other court and government descriptive papers.'],
+  ['Which exams have letter writing?', 'Official letter writing is part of the descriptive paper in many court and government recruitment exams, usually for 5 to 15 marks.'],
   ['Do I get a model letter?', 'Yes. Every result includes a model official letter on the same topic, shown side by side with yours so you can see what to add or change.'],
   ['Are format hints shown while I write?', 'No. Like the exam, you write every block yourself on a blank page. The format checklist appears in your result, after you submit.'],
   ['How long does it take to get my marks?', 'Usually about a minute after you submit.'],
-  ['How much does letter practice cost?', `Letter writing is available on its own for ₹${PRICE} a month. It is also included in the Delhi High Court PA/SPA exam pass. Registration is free.`],
+  ['How much does letter practice cost?', `Letter writing is available on its own for ₹${PRICE} a month. It is also included in the exam passes that have a letter paper. Registration is free.`],
   ['Is the AI marking the same as the real exam?', 'No. It is a practice guide built on the exam’s marking pattern, to show you what to improve. It is not an official result.'],
 ]
 
@@ -199,7 +195,7 @@ export default function LetterWritingPage() {
               <div className="ep-left">
                 <span className="ep-tag">Letter writing pass</span>
                 <h2>Get the format right every time, for ₹{PRICE} a month.</h2>
-                <p>Buy letter writing on its own if that is the part you want to fix. It is also included in the Delhi High Court PA/SPA exam pass.</p>
+                <p>Buy letter writing on its own if that is the part you want to fix. It is also included in the exam passes that have a letter paper.</p>
                 <ul className="ep-inc">
                   <li>All official letter topics</li>
                   <li>AI marking out of 15 on five criteria</li>
@@ -232,7 +228,7 @@ export default function LetterWritingPage() {
         <section className="xp-sec" id="marking">
           <div className="wrap">
             <h2 className="sec-h">How your letter is marked</h2>
-            <p className="sec-sub">Five criteria of 3 marks each, 15 in total, the same as the letter in the Delhi High Court PA/SPA paper.</p>
+            <p className="sec-sub">Five criteria of 3 marks each, 15 marks in total.</p>
             <div className="marks-bar" role="img" aria-label="Letter marks: format 3, official tone 3, clarity 3, purpose 3, structure 3">
               {CRITERIA.map((c) => <span key={c.k} style={{ flexGrow: 3 }} className={`mb-${c.cls}`}><b>3</b><i>{c.k}</i></span>)}
             </div>
@@ -276,26 +272,19 @@ export default function LetterWritingPage() {
           </div>
         </section>
 
-        {/* 8. Phrases + exams */}
+        {/* 8. Phrases */}
         <section className="xp-sec xp-mist">
-          <div className="wrap xp-two">
-            <div>
-              <h2 className="sec-h">Phrases that earn tone marks</h2>
-              <p className="xp-p">Official letters reward a polite, formal voice. Use these, and keep the casual ones out.</p>
+          <div className="wrap">
+            <h2 className="sec-h">Phrases that earn tone marks</h2>
+            <p className="sec-sub">Official letters reward a polite, formal voice. Use these, and keep the casual ones out.</p>
+            <div className="lw-phr">
               <div className="mt-notes"><b>Use</b><ul className="syl">{PHRASES.use.map((x) => <li key={x}>{x}</li>)}</ul></div>
               <div className="mt-notes lw-avoid"><b>Avoid</b><ul className="syl">{PHRASES.avoid.map((x) => <li key={x}>{x}</li>)}</ul></div>
             </div>
-            <div>
-              <h2 className="sec-h">Exams with letter writing</h2>
-              <p className="xp-p">Letter writing appears in these exams on Examstone, and in many other court and government papers.</p>
-              <ul className="lw-exams">
-                {EXAMS_WITH_LETTER.map((e) => (
-                  <li key={e.slug}><Link href={`/exams/${e.slug}/`}><small>{e.court}</small><b>{e.name}</b><span>{e.marks}</span></Link></li>
-                ))}
-              </ul>
-            </div>
           </div>
         </section>
+
+        <ExamsCovered practice="Letter writing practice" />
 
         <Reviews focus="Letter" title="What students say about their letters" />
 

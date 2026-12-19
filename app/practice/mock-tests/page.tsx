@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Reviews from '@/components/Reviews'
+import ExamsCovered from '@/components/ExamsCovered'
 import { withSocial } from '@/lib/social'
 import { SITE, appLink, whatsappLink } from '@/lib/site'
 import { UPDATED, REVIEWER, shortDate } from '@/lib/updated'
@@ -255,7 +256,7 @@ export default function MockTestsPage() {
                 </a>
               </li>
             </ul>
-            <p className="xp-small">The Allahabad High Court RO/ARO exam pass already includes the RO/ARO mock tests.</p>
+            <p className="xp-small">Exam passes that include an objective paper already include the mock tests for that exam.</p>
           </div>
         </section>
 
@@ -280,6 +281,8 @@ export default function MockTestsPage() {
             </div>
           </div>
         </section>
+
+        <ExamsCovered practice="Mock test practice" />
 
         <Reviews focus="Mock tests" title="What students say about the mock tests" />
 
