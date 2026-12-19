@@ -1,0 +1,27 @@
+# Examstone
+
+> Examstone (examstone.com) is an online practice platform for Indian court and government recruitment exams. It offers full-length mock tests in the TCS iON exam interface and AI evaluation of descriptive answers (essay, précis, letter, comprehension, and Hindi–English translation), marked against each exam's official scheme, in English and Hindi. Examstone is a brand of Atvicon Technologies (GSTIN 09BZJPA3758E1ZD) and is not affiliated with any High Court or recruitment board.
+
+Key facts:
+- Registration is free. Exam passes start at ₹299 for 1 month (₹499 for 2 months, ₹699 for 3 months), one-time payment, no auto-renewal.
+- Refunds: request within 24 hours of payment; refund initiated within 24–48 hours, minus a 2% payment gateway charge.
+- Delivery is digital and instant. Nothing is shipped.
+- Support: support@examstone.com, +91 63940 58460 (WhatsApp and call).
+- Examstone does not provide shorthand or typing practice.
+
+## Exam guides
+- [Allahabad High Court RO/ARO 2026](https://examstone.com/exams/allahabad-high-court-ro-aro/): 543 posts, three stages, 150-mark descriptive Mains (essay, précis, translation, comprehension), salary and eligibility.
+- [Delhi High Court PA/SPA 2026](https://examstone.com/exams/delhi-high-court-pa-spa/): 150 posts, typing, shorthand, 100-mark descriptive paper (essay, letter, grammar and comprehension, translation) and interview.
+- [Punjab Court Clerk 2026](https://examstone.com/exams/punjab-court-clerk/): SSSC, 1,270 posts, 100-mark CBT with a typed English part (essay, letter, précis, Punjabi to English translation), computer test. Pass coming soon.
+- [DSSSB Delhi District Courts SPA/PA/JJA 2026](https://examstone.com/exams/dsssb-delhi-district-courts/): Advt 04/2026, 407 posts, Tier I MCQ, Tier II descriptive (essay, grammar, translation), skill test, interview. Pass coming soon.
+
+## Company
+- [About Examstone](https://examstone.com/about/): what the platform does, how AI marking works, FAQs.
+- [Contact](https://examstone.com/contact/): email, WhatsApp and phone.
+- [Blog](https://examstone.com/blog/): exam guides and preparation articles.
+
+## Policies
+- [Terms and conditions](https://examstone.com/terms/)
+- [Privacy policy](https://examstone.com/privacy-policy/)
+- [Refund and cancellation policy](https://examstone.com/refund-policy/)
+- [Shipping and delivery policy](https://examstone.com/shipping-policy/)

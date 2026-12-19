@@ -1,0 +1,30 @@
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# examstone.in and www should end up on examstone.com
+[[redirects]]
+  from = "https://www.examstone.com/*"
+  to = "https://examstone.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://examstone.in/*"
+  to = "https://examstone.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.examstone.in/*"
+  to = "https://examstone.com/:splat"
+  status = 301
+  force = true
+
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
