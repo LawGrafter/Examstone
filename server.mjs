@@ -6,8 +6,10 @@
  * Environment variables (set in Railway > Variables):
  *   PORT              set by Railway automatically
  *   CANONICAL_HOST    default examstone.com; www and examstone.in are redirected here
- *   SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS   SMTP account that sends contact emails
- *                     (the same Gmail / Google Workspace account the Examstone app uses)
+ *   NYLAS_API_KEY, NYLAS_GRANT_ID, NYLAS_API_URI, NYLAS_SENDER_EMAIL
+ *                     preferred: send through the Nylas HTTPS API (same grant as the Rapid Steno
+ *                     backend). Railway blocks SMTP on Hobby plans, so Nylas is what works there.
+ *   SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS   fallback when Nylas is not set (e.g. local dev)
  *   CONTACT_TO        where contact emails go (default info@rapidsteno.com)
  *   CONTACT_WEBHOOK_URL optional: also POST each message as JSON (Make, Zapier, Google Apps Script)
  * Every message is also written to the Railway logs, so none is lost if email fails.
@@ -94,20 +96,45 @@ const mailer = process.env.SMTP_USER && process.env.SMTP_PASS
       socketTimeout: 20_000,
     })
   : null
-if (!mailer) console.warn('[contact] SMTP_USER / SMTP_PASS not set: contact messages will only be logged')
+const env = (k) => (process.env[k] || '').trim()
+const nylasReady = () => !!(env('NYLAS_API_KEY') && env('NYLAS_GRANT_ID'))
+console.log(nylasReady() ? '[contact] email via Nylas (HTTPS)' : mailer ? '[contact] email via SMTP' : '[contact] no email set up: messages are only logged')
+
+/** Send one email through the Nylas v3 API, from the grant's mailbox. */
+async function sendViaNylas({ to, replyTo, subject, html }) {
+  const base = (env('NYLAS_API_URI') || 'https://api.us.nylas.com').replace(/\/$/, '')
+  const message = { subject, body: html, to: [{ email: to }], reply_to: [replyTo] }
+  if (env('NYLAS_SENDER_EMAIL')) message.from = [{ name: 'Examstone Website', email: env('NYLAS_SENDER_EMAIL') }]
+  const r = await fetch(`${base}/v3/grants/${encodeURIComponent(env('NYLAS_GRANT_ID'))}/messages/send`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${env('NYLAS_API_KEY')}`, 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(message),
+    signal: AbortSignal.timeout(30_000),
+  })
+  const text = await r.text().catch(() => '')
+  if (!r.ok) throw new Error(`Nylas send failed (HTTP ${r.status}): ${text.slice(0, 300)}`)
+  let id
+  try { id = JSON.parse(text)?.data?.id } catch {}
+  return { messageId: id || 'nylas' }
+}
 
 async function deliverContact(msg) {
   console.log('[contact]', JSON.stringify(msg))
   const jobs = []
-  if (mailer) {
+  if (nylasReady() || mailer) {
     const when = new Date(msg.at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })
-    jobs.push(mailer.sendMail({
+    const to = process.env.CONTACT_TO || 'info@rapidsteno.com'
+    const subject = `Examstone contact form: ${msg.name}`
+    const mailHtml = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#14213D"><h2 style="margin:0 0 12px">New message from examstone.com</h2><table cellpadding="6" style="border-collapse:collapse"><tr><td style="color:#5B6A92">Name</td><td><b>${esc(msg.name)}</b></td></tr><tr><td style="color:#5B6A92">Email</td><td><a href="mailto:${esc(msg.email)}">${esc(msg.email)}</a></td></tr><tr><td style="color:#5B6A92">Mobile</td><td>${esc(msg.phone || '-')}</td></tr><tr><td style="color:#5B6A92">Sent</td><td>${esc(when)} IST</td></tr></table><p style="margin:16px 0 6px;color:#5B6A92">Message</p><div style="padding:14px 16px;background:#F4F6FB;border-left:3px solid #F59E0B;white-space:pre-wrap">${esc(msg.message)}</div><p style="color:#8F9CC0;font-size:13px">Reply to this email to answer the student directly.</p></div>`
+    if (nylasReady()) {
+      jobs.push(sendViaNylas({ to, replyTo: { email: msg.email, name: msg.name.replace(/"/g, '') }, subject, html: mailHtml }))
+    } else jobs.push(mailer.sendMail({
       from: `"Examstone Website" <${process.env.SMTP_USER}>`,
-      to: process.env.CONTACT_TO || 'info@rapidsteno.com',
+      to,
       replyTo: `"${msg.name.replace(/"/g, '')}" <${msg.email}>`,
-      subject: `Examstone contact form: ${msg.name}`,
+      subject,
       text: `Name: ${msg.name}\nEmail: ${msg.email}\nMobile: ${msg.phone || '-'}\nSent: ${when} IST\n\n${msg.message}\n\nReply to this email to answer the student.`,
-      html: `<div style="font-family:Arial,sans-serif;font-size:15px;color:#14213D"><h2 style="margin:0 0 12px">New message from examstone.com</h2><table cellpadding="6" style="border-collapse:collapse"><tr><td style="color:#5B6A92">Name</td><td><b>${esc(msg.name)}</b></td></tr><tr><td style="color:#5B6A92">Email</td><td><a href="mailto:${esc(msg.email)}">${esc(msg.email)}</a></td></tr><tr><td style="color:#5B6A92">Mobile</td><td>${esc(msg.phone || '-')}</td></tr><tr><td style="color:#5B6A92">Sent</td><td>${esc(when)} IST</td></tr></table><p style="margin:16px 0 6px;color:#5B6A92">Message</p><div style="padding:14px 16px;background:#F4F6FB;border-left:3px solid #F59E0B;white-space:pre-wrap">${esc(msg.message)}</div><p style="color:#8F9CC0;font-size:13px">Reply to this email to answer the student directly.</p></div>`,
+      html: mailHtml,
     }))
   }
   if (process.env.CONTACT_WEBHOOK_URL) {

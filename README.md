@@ -20,7 +20,8 @@ sets cache and security headers, returns real 404s, and handles the contact form
 
 Railway service settings:
 - Healthcheck path: `/healthz`
-- Variables, for the contact form email: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`
+- Variables, for the contact form email: `NYLAS_API_KEY`, `NYLAS_GRANT_ID`, `NYLAS_API_URI`, `NYLAS_SENDER_EMAIL`
+  (Railway blocks SMTP on Hobby, so Nylas is used there; SMTP_* is the local fallback)
   (same Gmail account as the Examstone app) and `CONTACT_TO` (info@rapidsteno.com).
   Copy them from your local `.env`, which is never committed.
   Optional: `CONTACT_WEBHOOK_URL` to also send each message as JSON to Make, Zapier or Google Sheets.
