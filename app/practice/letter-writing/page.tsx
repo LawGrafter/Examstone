@@ -4,6 +4,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Reviews from '@/components/Reviews'
 import ExamsCovered from '@/components/ExamsCovered'
+import DoDont from '@/components/DoDont'
 import { withSocial } from '@/lib/social'
 import { SITE, appLink } from '@/lib/site'
 import { UPDATED, REVIEWER, shortDate } from '@/lib/updated'
@@ -66,8 +67,20 @@ const RESULT = [
 ]
 
 const PHRASES = {
-  use: ['I humbly request', 'Kindly grant', 'I shall be grateful', 'Thanking you', 'Yours faithfully'],
-  avoid: ['Contractions like I’m or can’t', 'Casual words like hi, thanks, ok', 'Long sentences with many ideas'],
+  use: [
+    { t: 'I humbly request', d: 'Opens the request in the body, politely and directly.' },
+    { t: 'Kindly grant / kindly consider', d: 'Asks the officer to act, without sounding demanding.' },
+    { t: 'I shall be grateful', d: 'Closes the last paragraph on a courteous note.' },
+    { t: 'Thanking you', d: 'Goes on its own line, just before the subscription.' },
+    { t: 'Yours faithfully', d: 'The standard subscription for official letters.' },
+  ],
+  avoid: [
+    { t: 'Contractions like I’m or can’t', d: 'Write them in full: I am, cannot, do not.' },
+    { t: 'Casual words like hi, thanks, ok', d: 'Use Respected Sir/Madam and Thanking you instead.' },
+    { t: 'Long sentences with many ideas', d: 'Keep to one idea per sentence, so the purpose stays clear.' },
+    { t: 'Rude or emotional words', d: 'Stay polite and factual, even in a complaint.' },
+    { t: 'Going over the word limit', d: 'Extra lines dilute the purpose and cost structure marks.' },
+  ],
 }
 
 const FAQS: [string, string][] = [
@@ -277,10 +290,17 @@ export default function LetterWritingPage() {
           <div className="wrap">
             <h2 className="sec-h">Phrases that earn tone marks</h2>
             <p className="sec-sub">Official letters reward a polite, formal voice. Use these, and keep the casual ones out.</p>
-            <div className="lw-phr">
-              <div className="mt-notes"><b>Use</b><ul className="syl">{PHRASES.use.map((x) => <li key={x}>{x}</li>)}</ul></div>
-              <div className="mt-notes lw-avoid"><b>Avoid</b><ul className="syl">{PHRASES.avoid.map((x) => <li key={x}>{x}</li>)}</ul></div>
-            </div>
+            <DoDont
+              doLabel="Use"
+              dontLabel="Avoid"
+              dos={PHRASES.use}
+              donts={PHRASES.avoid}
+              swap={{
+                label: 'The same request, two ways',
+                bad: 'Hi sir, I can’t come to office tomorrow as I’m not well, pls give me leave. Thanks.',
+                good: 'Respected Sir, I humbly request you to grant me leave for one day, as I am unwell. Thanking you.',
+              }}
+            />
           </div>
         </section>
 

@@ -4,6 +4,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Reviews from '@/components/Reviews'
 import ExamsCovered from '@/components/ExamsCovered'
+import DoDont from '@/components/DoDont'
 import { withSocial } from '@/lib/social'
 import { SITE, appLink } from '@/lib/site'
 import { UPDATED, REVIEWER, shortDate } from '@/lib/updated'
@@ -60,8 +61,20 @@ const RESULT = [
   { t: 'What to focus on next', d: 'What you did well, and the one thing to fix in your next attempt.' },
 ]
 
-const DO = ['Find the main idea first', 'Write in your own words', 'About a third of the length', 'Formal, simple English', 'A 2–6 word title']
-const DONT = ['Copy lines from the passage', 'Keep examples, quotes or figures', 'Add your own opinion', 'Write a long title']
+const DO = [
+  { t: 'Find the main idea first', d: 'Ask what the whole passage is about before you write a word.' },
+  { t: 'Write in your own words', d: 'Rephrase every point. Lifted lines cost language and conciseness marks.' },
+  { t: 'Keep it to about a third', d: 'Stay inside the green band on the word counter.' },
+  { t: 'Use formal, simple English', d: 'Short, clear sentences in the third person.' },
+  { t: 'Add a 2–6 word title', d: 'The title carries 5 marks on its own.' },
+]
+const DONT = [
+  { t: 'Copy lines from the passage', d: 'Even one lifted sentence is flagged in your result.' },
+  { t: 'Keep examples, quotes or figures', d: 'They are details, not main ideas. Leave them out.' },
+  { t: 'Add your own opinion', d: 'A précis reports the passage. It does not argue with it.' },
+  { t: 'Go far over the length', d: 'A précis twice the target size loses conciseness marks.' },
+  { t: 'Use a sentence as the title', d: 'A full line from the passage loses the title marks.' },
+]
 
 const FAQS: [string, string][] = [
   ['What is a précis?', 'A précis is a short summary of a passage in your own words, usually about one third of its length, that keeps all the main ideas and leaves out examples and repetition. It has a short title.'],
@@ -266,10 +279,15 @@ export default function PrecisWritingPage() {
           <div className="wrap">
             <h2 className="sec-h">Précis dos and don’ts</h2>
             <p className="sec-sub">The habits that separate a 15 from a 25.</p>
-            <div className="lw-phr">
-              <div className="mt-notes"><b>Do</b><ul className="syl">{DO.map((x) => <li key={x}>{x}</li>)}</ul></div>
-              <div className="mt-notes lw-avoid"><b>Don’t</b><ul className="syl">{DONT.map((x) => <li key={x}>{x}</li>)}</ul></div>
-            </div>
+            <DoDont
+              dos={DO}
+              donts={DONT}
+              swap={{
+                label: 'One sentence, cut down',
+                bad: 'The Lok Adalat, which is a forum where disputes pending in courts or at the pre-litigation stage are settled amicably, has been given statutory status under the Legal Services Authorities Act.',
+                good: 'Lok Adalats settle court and pre-court disputes by agreement, with legal backing.',
+              }}
+            />
           </div>
         </section>
 
