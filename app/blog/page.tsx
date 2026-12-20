@@ -6,22 +6,14 @@ import Footer from '@/components/Footer'
 import { SITE } from '@/lib/site'
 import { EXAMS } from '@/lib/exams'
 import { getPosts } from '@/lib/blog'
-import PostCard from '@/components/PostCard'
+import BlogList from '@/components/BlogList'
+import { toCard } from '@/components/PostCard'
 
 export const metadata: Metadata = withSocial({
   title: 'Court Exam Guides and Descriptive Paper Tips',
   description: 'Exam guides, patterns and preparation tips for court and government exams: essay, précis, letter, comprehension and translation.',
   alternates: { canonical: '/blog/' },
 }, '/blog/')
-
-/** Topics planned for the blog. Replace with real posts as they are published. */
-const UPCOMING = [
-  ['Translation', '50 legal terms every Hindi–English translation paper uses'],
-  ['Comprehension', 'Finding the answer line in a passage in under a minute'],
-  ['Mock tests', 'Using the TCS iON palette to save time on exam day'],
-  ['Essay', 'Allahabad High Court RO/ARO essay: 10 model answers with marks'],
-  ['Hindi', 'हिंदी माध्यम के छात्रों के लिए वर्णनात्मक पेपर की तैयारी'],
-] as const
 
 export default function Blog() {
   const guides = EXAMS.filter((e) => e.status === 'live')
@@ -56,9 +48,7 @@ export default function Blog() {
           <div className="wrap">
             <h2 className="sec-h">Latest guides</h2>
             <p className="sec-sub">Section-by-section guides for the descriptive paper, with solved samples, checked against each official notification.</p>
-            <ul className="pc-list">
-              {posts.map((p) => <li key={p.slug}><PostCard post={p} /></li>)}
-            </ul>
+            <BlogList posts={posts.map(toCard)} />
           </div>
         </section>
 
@@ -82,17 +72,6 @@ export default function Blog() {
           </div>
         </section>
 
-        <section className="xp-sec">
-          <div className="wrap">
-            <h2 className="sec-h">Coming up on the blog</h2>
-            <p className="sec-sub">Articles we are writing now. Want one sooner? Tell us on WhatsApp at {SITE.phone}.</p>
-            <ul className="bl-up">
-              {UPCOMING.map(([k, t]) => (
-                <li key={t}><span className="rv-part">{k}</span><b>{t}</b><em>Coming soon</em></li>
-              ))}
-            </ul>
-          </div>
-        </section>
       </main>
       <Footer />
     </>

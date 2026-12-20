@@ -113,11 +113,7 @@ export const getPost = (slug: string) => getPosts().find((p) => p.slug === slug)
 
 export const examOf = (slug: string) => EXAMS.find((e) => e.slug === slug)
 
-/** "19 Dec 2026" */
-export function niceDate(iso: string) {
-  const [y, m, d] = iso.split('-').map(Number)
-  return `${d} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1]} ${y}`
-}
+export { niceDate } from '@/lib/date'
 
 /** Other posts for the same exam first, then the newest others. */
 export function related(post: Post, n = 3) {
