@@ -16,9 +16,9 @@ const URL = `${SITE.url}${PATH}`
 const PRICE = 149
 
 export const metadata: Metadata = withSocial({
-  title: 'Court Exam Practice Sections with AI Marking',
+  title: 'Descriptive Paper and Mock Test Practice Online',
   description:
-    'Mock tests, essay, précis, letter, comprehension and Hindi–English translation practice for court exams, with AI marking. ₹149 a month each.',
+    'Practise the descriptive paper and objective test of court and government exams: mock tests, essay, précis, letter, comprehension and translation.',
   alternates: { canonical: PATH },
 }, PATH)
 

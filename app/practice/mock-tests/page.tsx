@@ -18,9 +18,9 @@ const PATH = '/practice/mock-tests/'
 const URL = `${SITE.url}${PATH}`
 
 export const metadata: Metadata = withSocial({
-  title: 'Court Exam Mock Tests in TCS iON Interface',
+  title: 'Online Mock Test for Court Exams (TCS iON)',
   description:
-    'Full-length and topic-wise court exam mock tests in the real TCS iON interface, in English and Hindi, with section-wise analysis and AI explanations.',
+    'Online mock tests for High Court and government exams in the real TCS iON interface, in English and Hindi, with section-wise analysis and explanations.',
   alternates: { canonical: PATH },
 }, PATH)
 

@@ -20,9 +20,9 @@ const URL = `${SITE.url}${PATH}`
 const PRICE = 149
 
 export const metadata: Metadata = withSocial({
-  title: 'Official Letter Writing Practice with AI Marking',
+  title: 'Official Letter Writing Format and Practice',
   description:
-    'Practise official letters and get them marked by AI on format, tone, clarity, purpose and structure in about a minute, with a model letter. ₹149 a month.',
+    'Official and formal letter writing format with practice for court and government exams. AI marks format, tone and content, and shows a model letter.',
   alternates: { canonical: PATH },
 }, PATH)
 

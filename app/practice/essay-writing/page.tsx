@@ -20,9 +20,9 @@ const URL = `${SITE.url}${PATH}`
 const PRICE = 149
 
 export const metadata: Metadata = withSocial({
-  title: 'Essay Writing Practice with AI Marking',
+  title: 'Essay Writing Practice for Descriptive Paper',
   description:
-    'Write exam-style essays and get them marked by AI on your exam’s scheme in about a minute, with feedback, spelling checks and a model essay. ₹149 a month.',
+    'Essay writing practice for the descriptive paper of court and government exams. AI marks your essay on the exam scheme in a minute, with a model essay.',
   alternates: { canonical: PATH },
 }, PATH)
 

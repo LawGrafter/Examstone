@@ -21,9 +21,9 @@ const URL = `${SITE.url}${PATH}`
 const PRICE = 149
 
 export const metadata: Metadata = withSocial({
-  title: 'Précis Writing Practice with AI Marking',
+  title: 'Précis Writing Practice with Samples and Answers',
   description:
-    'Practise précis writing on exam-style passages. AI marks main ideas, length, language and title, flags copied lines and shows a model précis. ₹149 a month.',
+    'Précis writing practice with exam passages and model answers. AI checks main ideas, word limit and copied lines. For court and government exam papers.',
   alternates: { canonical: PATH },
 }, PATH)
 

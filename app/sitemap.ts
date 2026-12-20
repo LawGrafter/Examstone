@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE.url}/practice/letter-writing/`, lastModified: UPDATED['/practice/letter-writing/'], changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE.url}/practice/precis-writing/`, lastModified: UPDATED['/practice/precis-writing/'], changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE.url}/practice/comprehension/`, lastModified: UPDATED['/practice/comprehension/'], changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${SITE.url}/practice/translation/`, lastModified: UPDATED['/practice/translation/'], changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${SITE.url}/practice/hindi-english-translation/`, lastModified: UPDATED['/practice/hindi-english-translation/'], changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE.url}/about/`, lastModified: UPDATED['/about/'], changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE.url}/blog/`, lastModified: UPDATED['/blog/'], changeFrequency: 'weekly', priority: 0.6 },
     { url: `${SITE.url}/contact/`, lastModified: UPDATED['/contact/'], changeFrequency: 'monthly', priority: 0.6 },

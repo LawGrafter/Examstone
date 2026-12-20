@@ -19,14 +19,14 @@ import { UPDATED, REVIEWER, shortDate } from '@/lib/updated'
  * Keep exam names out of the page text; they are listed only in <ExamsCovered />.
  */
 
-const PATH = '/practice/translation/'
+const PATH = '/practice/hindi-english-translation/'
 const URL = `${SITE.url}${PATH}`
 const PRICE = 149
 
 export const metadata: Metadata = withSocial({
-  title: 'Hindi–English Translation Practice with AI Marking',
+  title: 'Hindi to English Translation Practice',
   description:
-    'Practise Hindi to English and English to Hindi translation. AI marks meaning, grammar and legal terms and shows the correct translation. ₹149 a month.',
+    'Hindi to English and English to Hindi translation practice on legal passages for High Court and govt exams. AI marks meaning, grammar and legal terms.',
   alternates: { canonical: PATH },
 }, PATH)
 

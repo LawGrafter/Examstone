@@ -36,6 +36,10 @@ const TYPES = {
   '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.ico': 'image/x-icon', '.gif': 'image/gif',
   '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.map': 'application/json',
 }
+/** Old address -> new address (permanent 301 redirects). */
+const MOVED = {
+  '/practice/translation/': '/practice/hindi-english-translation/',
+}
 const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.json', '.txt', '.xml', '.svg', '.webmanifest', '.map'])
 const SECURITY = {
   'X-Content-Type-Options': 'nosniff',
@@ -188,6 +192,8 @@ const server = createServer(async (req, res) => {
 
     if (req.method === 'POST' && (pathname === '/contact/thanks/' || pathname === '/contact/thanks' || pathname === '/contact/')) return handleContact(req, res)
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, { Allow: 'GET, HEAD' }); return res.end() }
+    // Pages that moved: send visitors and Google to the new address.
+    if (MOVED[pathname]) return redirect(res, 301, `${MOVED[pathname]}${url.search}`)
     if (pathname === '/healthz') { res.writeHead(200, { 'Content-Type': 'text/plain' }); return res.end('ok') }
 
     // trailingSlash: true in next.config, so page URLs end in "/". Add it when missing.

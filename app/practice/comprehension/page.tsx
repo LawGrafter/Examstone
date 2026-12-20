@@ -21,9 +21,9 @@ const URL = `${SITE.url}${PATH}`
 const PRICE = 149
 
 export const metadata: Metadata = withSocial({
-  title: 'Reading Comprehension Practice for Court Exams',
+  title: 'Comprehension Practice for Court and Govt Exams',
   description:
-    'Practise English comprehension on legal and general passages: timed questions, instant score and an explanation for every answer. ₹149 a month.',
+    'Reading comprehension practice for court and government exams: legal and general passages, timed questions, instant score and the line behind every answer.',
   alternates: { canonical: PATH },
 }, PATH)
 
