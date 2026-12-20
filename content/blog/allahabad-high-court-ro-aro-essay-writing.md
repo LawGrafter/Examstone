@@ -34,7 +34,20 @@ The Allahabad High Court RO/ARO 2026 Mains (Stage II) is a 2-hour descriptive pa
 | C (ii) | Translation, Hindi to English | 25 |
 | D | Comprehension (English) | 40 |
 
-Thirty marks for about 200 words makes the essay one of the best returns in the paper. Every sentence has to earn its place.
+Thirty marks for about 200 words makes the essay one of the best returns in the paper. Every sentence has to earn its place. You also need **at least 50 of the 150 marks** to qualify in the Mains, so a weak essay can hurt twice.
+
+## How the essay is marked
+
+The official scheme says what examiners look for. Use it as your checklist:
+
+| What the scheme names | What it means on your answer sheet |
+|---|---|
+| **Constitutional accuracy and conceptual clarity** | Articles, laws and institutions named correctly. Article 21 for speedy trial, Article 39A for free legal aid: a wrong article number costs more than leaving it out. |
+| **Relevance to the topic** | Every paragraph answers the topic exactly as worded. |
+| **Logical structure** | Introduction, body, conclusion, with clear links between paragraphs. |
+| **Language proficiency** | Correct grammar and spelling, formal tone, varied sentences. |
+
+The first point is unusual and specific to this exam. A court exam rewards essays that get the law right, so learn the constitutional articles and institutions that fit the common topics.
 
 ## A structure that fits 200 words
 
@@ -47,6 +60,22 @@ At this length you have room for five short paragraphs and nothing else. Use the
 5. **Conclusion (30 words).** One specific way forward. Do not repeat the introduction.
 
 > **Tip:** Write the conclusion sentence in your head before you start. Essays that know where they are going stay on topic, and relevance is where most marks are lost.
+
+## Solved model essay (195 words)
+
+**Topic:** e-Courts and access to justice in India
+
+> Access to justice means that every citizen can approach a court and get a decision within a reasonable time. The Supreme Court has read speedy trial into the right to life under Article 21, and technology is now one of the main tools for delivering it.
+>
+> First, e-Courts have made court information open to all. Through the National Judicial Data Grid, a litigant can check case status, orders and hearing dates online instead of travelling to the court for every update.
+>
+> Moreover, virtual hearings, widely adopted during the pandemic in 2020, showed that many matters can be heard without physical presence. This saves time and money for litigants from distant districts.
+>
+> However, the benefits are uneven. Many villages still lack reliable internet, and not every litigant or advocate is comfortable with online filing. Without help, technology can widen the gap it is meant to close.
+>
+> Therefore, the way forward is to pair technology with support. Every district court should have e-Sewa Kendras with trained staff, and legal services authorities should guide poor litigants, in keeping with the promise of free legal aid in Article 39A. Only then will e-Courts bring justice closer to every citizen.
+
+**Why this works:** the first paragraph defines the topic and ties it to the Constitution; each body paragraph has one concrete example; the fourth gives the other side; the conclusion names a specific step and closes on the topic.
 
 ## How to make 200 words sound like 300
 

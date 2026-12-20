@@ -7,6 +7,7 @@ import PlanPicker from '@/components/PlanPicker'
 import { SITE, appLink } from '@/lib/site'
 import { UPDATED, REVIEWER, shortDate, examWebPageLd } from '@/lib/updated'
 import { GATEWAY_FEE_PERCENT, MRP, COUPON_OFF } from '@/lib/exams'
+import ExamGuides from '@/components/ExamGuides'
 
 /*
  * Delhi High Court Senior Personal Assistant / Personal Assistant 2026 exam page.
@@ -369,6 +370,8 @@ export default function DhcPaSpaPage() {
             </div>
           </div>
         </section>
+
+        <ExamGuides exam="delhi-high-court-pa-spa" label="Delhi High Court PA/SPA" />
 
         <section className="xp-source">
           <div className="wrap">

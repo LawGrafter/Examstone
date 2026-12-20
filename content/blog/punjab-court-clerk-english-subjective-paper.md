@@ -61,6 +61,20 @@ Because the answers are typed, **typing speed matters**. The CPT asks for 30 wor
 
 At 150 words, write **four short paragraphs**: an introduction with your view, two body paragraphs with one example each, and a one-line way forward. Avoid long introductions; the word limit is tight. Practice topics: *Drug abuse among youth in Punjab*, *Stubble burning and air quality*, *Role of district courts in daily life*, *Digital India in villages*, *Women's education*.
 
+### Solved model essay (150 words)
+
+**Topic:** Stubble burning and air quality
+
+> Every year after the paddy harvest, many farmers in Punjab burn the leftover straw to clear their fields quickly for the next crop. The practice saves time and money for the farmer, but it causes serious harm to the air everyone breathes.
+>
+> The smoke adds to winter smog across Punjab and north India. Hospitals report more patients with breathing problems, and the burning also destroys useful nutrients and friendly organisms in the soil. Children and the elderly suffer most, and road accidents rise when thick smoke cuts visibility.
+>
+> Farmers are not careless; they face a short window between crops and high costs for machines. Subsidised machines such as the Happy Seeder, custom hiring centres in villages and buyers for straw in power plants offer real alternatives.
+>
+> The way forward is support rather than only penalties. If machines and markets reach every village, farmers can protect both their income and the air.
+
+That is four paragraphs, one clear example in each, and a conclusion that suggests a practical step.
+
 ## Letter: 5 marks for the format
 
 Five marks come mostly from getting the format right: sender's address, date, receiver's address, subject, salutation, body, "Yours faithfully" and designation. Keep the body to three short paragraphs: the issue, its effect, the request. See the full [official letter format with a solved example](/blog/delhi-high-court-pa-spa-letter-writing-format/); the same format applies here.
@@ -78,6 +92,24 @@ This section is special to the Punjab paper, and it rewards practice:
 - **Use simple, correct English.** "The court adjourned the hearing" is better than a literal, word-by-word line.
 - **Learn common court and office terms**: summons (ਸੰਮਨ), hearing (ਸੁਣਵਾਈ), order (ਹੁਕਮ), application (ਅਰਜ਼ੀ), witness (ਗਵਾਹ).
 - **Do not leave gaps.** If one word is unknown, translate the sentence around it so the meaning still comes through.
+
+### Solved practice passage
+
+This is a short original practice passage in the style of court and office work, not a question from a past paper.
+
+> ਅਦਾਲਤ ਨੇ ਕੇਸ ਦੀ ਅਗਲੀ ਸੁਣਵਾਈ 15 ਜਨਵਰੀ ਨੂੰ ਤੈਅ ਕੀਤੀ ਹੈ। ਦੋਵਾਂ ਧਿਰਾਂ ਨੂੰ ਆਪਣੇ ਗਵਾਹ ਪੇਸ਼ ਕਰਨ ਦਾ ਹੁਕਮ ਦਿੱਤਾ ਗਿਆ ਹੈ। ਜੇ ਕੋਈ ਧਿਰ ਹਾਜ਼ਰ ਨਹੀਂ ਹੁੰਦੀ, ਤਾਂ ਅਦਾਲਤ ਉਸ ਦੀ ਗੈਰ-ਹਾਜ਼ਰੀ ਵਿੱਚ ਫ਼ੈਸਲਾ ਕਰ ਸਕਦੀ ਹੈ। ਅਰਜ਼ੀ ਦੀ ਨਕਲ ਦਫ਼ਤਰ ਤੋਂ ਲਈ ਜਾ ਸਕਦੀ ਹੈ।
+
+**Model translation:**
+
+> The court has fixed the next hearing of the case for 15 January. Both parties have been directed to produce their witnesses. If either party fails to appear, the court may decide the case in its absence. A copy of the application may be obtained from the office.
+
+| Literal (loses marks) | Better (gains marks) |
+|---|---|
+| "Both sides have been given order to present their witnesses." | "Both parties have been directed to produce their witnesses." |
+| "If any side is not present…" | "If either party fails to appear…" |
+| "Copy of application can be taken from office." | "A copy of the application may be obtained from the office." |
+
+The better versions use the terms a court office actually uses: *parties*, *directed*, *produce*, *appear*, *obtained*.
 
 ## A four-week plan
 

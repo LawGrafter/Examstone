@@ -63,6 +63,35 @@ Spend **five minutes planning** on the rough sheet: write the topic, your view i
 - **A conclusion that repeats the introduction.** End with a specific suggestion.
 - **Hindi words in an English essay**, unless the term has no English equivalent (for example a scheme name).
 
+## What the Delhi High Court has asked recently
+
+The court publishes question papers of its own recruitment exams. Its 2023 descriptive papers for translator posts, which also had an English essay, give a good idea of the style of topic it sets:
+
+| Paper (Delhi High Court, 2023) | Essay topics given |
+|---|---|
+| [Judicial Translator, Main](https://delhihighcourt.nic.in/files/2026-04/jt_2023.pdf) | "Social Media – Boon or Bane?" or "Environmental Pollution" |
+| [Senior Judicial Translator, Main](https://delhihighcourt.nic.in/files/2026-04/sjt_2023.pdf) | "The Importance of Artificial Intelligence in Education" or "Communal Harmony: Need of the Hour" |
+
+Those papers were for different posts and asked for about 200 words, but the pattern is clear: **general, current topics with two sides**, usually with a choice of two. Prepare ideas on technology, environment, society and governance, not only legal topics.
+
+## Solved model essay (240 words)
+
+**Topic:** Social Media – Boon or Bane?
+
+> Social media has changed how Indians receive news, form opinions and stay in touch. Platforms used by hundreds of millions of people are neither good nor bad in themselves; their effect depends on how they are used and governed.
+>
+> On the positive side, social media has given ordinary citizens a voice. A complaint about a broken road or a delayed pension can now reach an official within minutes, and many government departments respond publicly. Small businesses, artisans and teachers reach customers and students far beyond their towns at almost no cost.
+>
+> It has also helped in emergencies. During floods and the pandemic, volunteers used messaging groups to share information about hospital beds, oxygen and relief camps faster than any official channel.
+>
+> However, the same speed spreads harm. False news and edited videos travel faster than corrections, and rumours have led to violence in several places. Personal data is collected on a large scale, and young users face cyberbullying and addiction to endless scrolling.
+>
+> The answer is not to reject social media but to make it safer. Platforms must remove unlawful content quickly and label misleading posts, as the IT Rules of 2021 require them to act on user complaints. Schools should teach digital literacy, so that students learn to check a source before sharing it. Citizens, too, must pause before forwarding.
+>
+> Social media is therefore a powerful tool. Used responsibly and governed sensibly, it remains more a boon than a bane.
+
+**Why this works:** the introduction takes a clear position; two paragraphs give benefits, one the harms, each with a concrete example; the fifth gives three specific steps; the last line answers the question asked in the topic.
+
 ## 12 practice topics
 
 These are practice topics in common court and government themes, **not** predicted questions.

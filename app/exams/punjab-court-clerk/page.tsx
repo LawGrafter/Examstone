@@ -6,6 +6,7 @@ import Footer from '@/components/Footer'
 import SoonPass from '@/components/SoonPass'
 import { SITE, appLink } from '@/lib/site'
 import { UPDATED, REVIEWER, shortDate, examWebPageLd } from '@/lib/updated'
+import ExamGuides from '@/components/ExamGuides'
 
 /*
  * Punjab Court Clerk (District Courts of Punjab) 2026 exam page. The pass is not on sale yet.
@@ -330,6 +331,8 @@ export default function PunjabClerkPage() {
             </div>
           </div>
         </section>
+
+        <ExamGuides exam="punjab-court-clerk" label="Punjab Court Clerk" />
 
         <section className="xp-source">
           <div className="wrap">

@@ -101,6 +101,31 @@ Use formal, impersonal language: "You are requested to…", "It is submitted tha
 - **No clear request.** The last paragraph must say exactly what you want done.
 - **Informal phrases** such as "kindly do the needful" or "I hope you are fine".
 
+## Phrases that fit an official letter
+
+| Part of the letter | Phrases to use |
+|---|---|
+| Opening the issue | "It is submitted that…", "This is to bring to your kind notice that…", "With reference to your letter No. … dated …," |
+| Giving details | "The matter was reported on…", "Despite repeated requests,…", "As a result,…" |
+| Making the request | "You are requested to…", "It is requested that necessary action may kindly be taken…", "The matter may kindly be treated as urgent." |
+| Attaching papers | "A copy of … is enclosed for ready reference." |
+| Closing | "Yours faithfully," then signature and designation |
+
+Avoid: "kindly do the needful", "I hope you are fine", "Thanking you in anticipation" in place of a clear request, and any contractions.
+
+## 8 practice questions
+
+Write each in 15 minutes and check it against the eight parts. These are practice situations, not predicted questions.
+
+1. As PA to a judge, write to the Registrar (Computers) about frequent failure of the court's internet connection.
+2. Write to the Registrar General requesting earned leave for ten days for a family function.
+3. Write to the Deputy Registrar (Stationery) for an urgent supply of paper and printer cartridges for Court No. 7.
+4. As SPA, write to the Joint Registrar requesting the deployment of an additional stenographer during a heavy cause list.
+5. Write to the Registrar (Establishment) asking for correction of your date of birth in the service record.
+6. Write to the Officer In-charge, Record Room, asking for the early return of a file needed for a hearing.
+7. Write to the Executive Engineer (PWD) about a leaking roof in the court's chamber block.
+8. Write to the Registrar General suggesting a weekly training session on the new typing software for court staff.
+
 ## Practise until the format is automatic
 
-Write five letters on different situations (repair, leave, supply of stationery, record room, staff shortage) and check each against the eight parts. Examstone's [letter writing practice](/practice/letter-writing/) marks your letter part by part, from the sender's address to the designation, then grades tone and content and shows a model letter. For the full exam pattern, shorthand speeds and eligibility, see the [Delhi High Court PA/SPA 2026 guide](/exams/delhi-high-court-pa-spa/).
+Work through the questions above and check each letter against the eight parts. Earlier question papers of the High Court's non-judicial posts are on the [Delhi High Court previous papers page](https://delhihighcourt.nic.in/web/delhi-direct-recruitment), which shows the style of paper the court sets. Examstone's [letter writing practice](/practice/letter-writing/) marks your letter part by part, from the sender's address to the designation, then grades tone and content and shows a model letter. For the full exam pattern, shorthand speeds and eligibility, see the [Delhi High Court PA/SPA 2026 guide](/exams/delhi-high-court-pa-spa/).

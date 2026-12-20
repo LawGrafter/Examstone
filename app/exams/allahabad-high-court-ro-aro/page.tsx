@@ -7,6 +7,7 @@ import PlanPicker from '@/components/PlanPicker'
 import { SITE, appLink } from '@/lib/site'
 import { UPDATED, REVIEWER, shortDate, examWebPageLd } from '@/lib/updated'
 import { GATEWAY_FEE_PERCENT, MRP, COUPON_OFF } from '@/lib/exams'
+import ExamGuides from '@/components/ExamGuides'
 
 /*
  * Allahabad High Court RO/ARO 2026 exam page.
@@ -333,6 +334,8 @@ export default function AhcRoAroPage() {
             </div>
           </div>
         </section>
+
+        <ExamGuides exam="allahabad-high-court-ro-aro" label="Allahabad High Court RO/ARO" />
 
         <section className="xp-source">
           <div className="wrap">

@@ -6,6 +6,7 @@ import Footer from '@/components/Footer'
 import SoonPass from '@/components/SoonPass'
 import { SITE, appLink } from '@/lib/site'
 import { UPDATED, REVIEWER, shortDate, examWebPageLd } from '@/lib/updated'
+import ExamGuides from '@/components/ExamGuides'
 
 /*
  * DSSSB Delhi District Courts SPA / PA / JJA 2026 exam page. The pass is not on sale yet.
@@ -377,6 +378,8 @@ export default function DsssbDistrictCourtsPage() {
             </div>
           </div>
         </section>
+
+        <ExamGuides exam="dsssb-delhi-district-courts" label="DSSSB Delhi District Courts" />
 
         <section className="xp-source">
           <div className="wrap">

@@ -28,12 +28,18 @@ In the Allahabad High Court RO/ARO 2026 Mains, précis writing is **Section B, w
 
 A précis is a short summary of a passage, in your own words, that keeps all the main ideas and drops the examples, repetitions and decoration.
 
-## The four rules examiners check
+## What the official scheme says examiners check
 
-1. **Length:** about **one third** of the original. Too long means you did not cut; too short means you lost ideas.
-2. **Meaning:** every main idea of the passage must survive, in the same order of importance.
-3. **Own words:** no sentence copied from the passage.
-4. **Title:** a short title that captures the central idea.
+The 2026 scheme names four things for the précis. Each maps to a rule you can practise:
+
+| Named in the scheme | The rule on your answer sheet |
+|---|---|
+| **Identification of core ideas** | Every main idea of the passage survives, in the same order of importance. |
+| **Conciseness and proportional reduction** | About **one third** of the original. Too long means you did not cut; too short means you lost ideas. |
+| **Language clarity and grammar** | Your own words, in clear, correct sentences. No sentence copied from the passage. |
+| **Suitable title** | A short title that captures the central idea. |
+
+Remember that you need **at least 50 of the 150 Mains marks** to qualify, and the précis is a fifth of the paper.
 
 Write the précis in **third person** and in **past or present tense**, as the passage is written. Do not add your own opinion.
 
@@ -73,13 +79,25 @@ Give précis about **20 to 25 minutes** in the 2-hour paper.
 | Own words | No sentence copied; "Lok Adalats" kept as a technical term |
 | Title | Three words that name the central idea |
 
+## Practice passage (try it yourself)
+
+Set a timer for 15 minutes, write a précis of about one third and a title, then check it against the key below.
+
+> Online fraud has grown alongside the spread of smartphones and digital payments. Criminals no longer need to meet their victims; a phone call, a text message or a fake website is enough. Many victims are elderly people or first-time internet users who trust a caller claiming to be from a bank, a courier company or even the police. Within minutes, savings built over years can disappear from an account.
+>
+> Part of the problem is that people do not know how such frauds work. Banks and the government have run awareness campaigns, but the messages often fail to reach those who need them most. Victims also delay reporting, out of embarrassment or because they do not know where to complain, and the delay makes recovery of money far less likely.
+>
+> The solution has to come from several sides at once. Banks must detect unusual transactions faster, telecom companies must block fraudulent numbers, and the police need trained cyber cells in every district. Above all, citizens must learn one simple rule: no genuine bank or officer will ever ask for a password or one-time code over the phone.
+
+**Key:** the passage has about 186 words, so aim for 60 to 65. Your précis should keep four ideas: online fraud has grown with digital payments and targets trusting, inexperienced users; lack of awareness and late reporting make it worse; banks, telecom companies and police must act together; citizens must never share passwords or one-time codes. A good title: *Combating Online Fraud*.
+
 ## Mistakes that cost the most marks
 
 - **Copying lines.** Even one copied sentence is noticed. Write from your notes, not from the passage.
 - **Keeping examples.** Names, stories and numbers usually go; the idea they illustrate stays.
 - **Adding opinions.** "In my view" has no place in a précis.
 - **Forgetting the title** or writing a title that is a full sentence.
-- **Ignoring the word count.** Write your word count at the end in brackets, for example (79 words).
+- **Ignoring the word count.** Write your word count at the end in brackets, for example (80 words).
 
 ## Practise with feedback
 
