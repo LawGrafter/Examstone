@@ -19,7 +19,7 @@ export const UPDATED: Record<string, string> = {
   '/practice/comprehension/': '2026-12-20',
   '/practice/hindi-english-translation/': '2026-12-20',
   '/about/': '2026-12-19',
-  '/blog/': '2026-12-19',
+  '/blog/': '2026-12-20',
   '/contact/': '2026-12-19',
   '/terms/': '2026-12-19',
   '/privacy-policy/': '2026-12-19',

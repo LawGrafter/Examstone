@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { SITE } from '@/lib/site'
 import { UPDATED } from '@/lib/updated'
+import { getPosts } from '@/lib/blog'
 
 export const dynamic = 'force-static'
 
@@ -26,5 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE.url}/privacy-policy/`, lastModified: UPDATED['/privacy-policy/'], changeFrequency: 'monthly', priority: 0.3 },
     { url: `${SITE.url}/refund-policy/`, lastModified: UPDATED['/refund-policy/'], changeFrequency: 'monthly', priority: 0.3 },
     { url: `${SITE.url}/shipping-policy/`, lastModified: UPDATED['/shipping-policy/'], changeFrequency: 'monthly', priority: 0.3 },
+    // Blog posts are added automatically from content/blog/*.md
+    ...getPosts().map((p) => ({ url: `${SITE.url}/blog/${p.slug}/`, lastModified: p.updated, changeFrequency: 'monthly' as const, priority: 0.7 })),
   ]
 }
