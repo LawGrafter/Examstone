@@ -30,6 +30,10 @@ export type Post = {
   exam: string
   /** Skill shown as a tag, e.g. Essay, Précis, Letter */
   skill: string
+  /** Marks this section carries, shown on the card, e.g. "30 marks" */
+  marks?: string
+  /** One or two words written large on the card. Defaults to the skill. */
+  cover: string
   /** Practice page to promote, e.g. /practice/essay-writing/ */
   practice?: string
   faqs: Faq[]
@@ -84,6 +88,8 @@ function load(file: string): Post {
     updated: iso(data.updated || data.date),
     exam: String(data.exam || 'general'),
     skill: String(data.skill || 'Guide'),
+    marks: data.marks ? String(data.marks) : undefined,
+    cover: String(data.cover || data.skill || 'Guide'),
     practice: data.practice ? String(data.practice) : undefined,
     faqs: Array.isArray(data.faqs) ? data.faqs.map((f: Faq) => ({ q: String(f.q), a: String(f.a) })) : [],
     source: data.source && data.source.url ? { label: String(data.source.label), url: String(data.source.url) } : undefined,

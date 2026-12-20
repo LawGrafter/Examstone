@@ -7,6 +7,7 @@ date: 2026-12-20
 updated: 2026-12-20
 exam: allahabad-high-court-ro-aro
 skill: Précis
+marks: "30 marks"
 practice: /practice/precis-writing/
 source:
   label: "Allahabad High Court Advertisement No. 02/2026 (1 June 2026)"

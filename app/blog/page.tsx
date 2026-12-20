@@ -5,7 +5,8 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { SITE } from '@/lib/site'
 import { EXAMS } from '@/lib/exams'
-import { getPosts, examOf, niceDate } from '@/lib/blog'
+import { getPosts } from '@/lib/blog'
+import PostCard from '@/components/PostCard'
 
 export const metadata: Metadata = withSocial({
   title: 'Court Exam Guides and Descriptive Paper Tips',
@@ -25,7 +26,6 @@ const UPCOMING = [
 export default function Blog() {
   const guides = EXAMS.filter((e) => e.status === 'live')
   const posts = getPosts()
-  const examsWithPosts = EXAMS.filter((e) => posts.some((p) => p.exam === e.slug))
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -55,30 +55,10 @@ export default function Blog() {
         <section className="xp-sec">
           <div className="wrap">
             <h2 className="sec-h">Latest guides</h2>
-            <p className="sec-sub">Exam-wise guides for the descriptive paper, checked against each official notification.</p>
-            {examsWithPosts.length > 1 && (
-              <nav className="bl-jump" aria-label="Jump to an exam">
-                {examsWithPosts.map((e) => <a key={e.slug} href={`#${e.slug}`}>{e.label}</a>)}
-              </nav>
-            )}
-            {examsWithPosts.map((e) => (
-              <div className="bl-group" id={e.slug} key={e.slug}>
-                <h3 className="bl-gh">{e.label}</h3>
-                <ul className="bl-grid">
-                  {posts.filter((p) => p.exam === e.slug).map((p) => (
-                    <li key={p.slug}>
-                      <Link className="bl-card" href={`/blog/${p.slug}/`}>
-                        <span className="bl-k">{p.skill} · {p.minutes} min read</span>
-                        <h3>{p.title}</h3>
-                        <p>{p.description}</p>
-                        <span className="bl-date">Updated {niceDate(p.updated)}</span>
-                        <span className="pc-go">Read the guide</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            <p className="sec-sub">Section-by-section guides for the descriptive paper, with solved samples, checked against each official notification.</p>
+            <ul className="pc-list">
+              {posts.map((p) => <li key={p.slug}><PostCard post={p} /></li>)}
+            </ul>
           </div>
         </section>
 

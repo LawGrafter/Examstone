@@ -7,6 +7,8 @@ date: 2026-12-20
 updated: 2026-12-20
 exam: dsssb-delhi-district-courts
 skill: Essay, grammar, translation
+cover: "Tier II"
+marks: "75–100 marks"
 practice: /practice/essay-writing/
 source:
   label: "DSSSB Advertisement No. 04/2026 (30 September 2026)"

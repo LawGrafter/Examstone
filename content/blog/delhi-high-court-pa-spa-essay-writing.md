@@ -7,6 +7,7 @@ date: 2026-12-20
 updated: 2026-12-20
 exam: delhi-high-court-pa-spa
 skill: Essay
+marks: "40 marks"
 practice: /practice/essay-writing/
 source:
   label: "Delhi High Court SPA and PA Examination 2026 vacancy notice (5 September 2026)"

@@ -7,6 +7,8 @@ date: 2026-12-20
 updated: 2026-12-20
 exam: punjab-court-clerk
 skill: Essay, letter, précis
+cover: "English"
+marks: "30 marks"
 practice: /practice/essay-writing/
 source:
   label: "SSSC Employment Notice No. 37C/SSSC/PB/2026 (3 October 2026)"

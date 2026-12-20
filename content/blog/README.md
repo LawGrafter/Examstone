@@ -18,6 +18,8 @@ date: 2026-12-20        # first published
 updated: 2026-12-20     # change whenever the post is edited
 exam: allahabad-high-court-ro-aro   # a slug from lib/exams.ts, or general
 skill: Essay            # Essay, Précis, Letter, Comprehension, Translation, Mock tests, Guide
+cover: "Essay"          # optional: 1–2 words written large on the card (defaults to skill)
+marks: "30 marks"       # optional: marks badge on the card
 practice: /practice/essay-writing/  # practice page promoted in the side box
 source:
   label: Advertisement No. 02/2026

@@ -7,6 +7,7 @@ import { withSocial } from '@/lib/social'
 import { SITE, appLink } from '@/lib/site'
 import { REVIEWER } from '@/lib/updated'
 import { getPosts, getPost, examOf, niceDate, related } from '@/lib/blog'
+import PostCard from '@/components/PostCard'
 
 export const dynamicParams = false
 
@@ -142,20 +143,8 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           <section className="xp-sec xp-mist">
             <div className="wrap">
               <h2 className="sec-h">Read next</h2>
-              <ul className="bl-grid">
-                {more.map((p) => {
-                  const e = examOf(p.exam)
-                  return (
-                    <li key={p.slug}>
-                      <Link className="bl-card" href={`/blog/${p.slug}/`}>
-                        <span className="bl-k">{e ? e.shortName : 'Guide'} · {p.skill}</span>
-                        <h3>{p.title}</h3>
-                        <p>{p.description}</p>
-                        <span className="pc-go">Read the guide</span>
-                      </Link>
-                    </li>
-                  )
-                })}
+              <ul className="pc-list">
+                {more.map((p) => <li key={p.slug}><PostCard post={p} /></li>)}
               </ul>
             </div>
           </section>
