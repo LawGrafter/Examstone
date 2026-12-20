@@ -1,7 +1,7 @@
 ---
 title: "Punjab Court Clerk 2026 English Subjective Paper: Essay, Letter, Précis and Translation (30 Marks)"
 seoTitle: "Punjab Court Clerk English Paper: 30-Mark Guide"
-description: "The 30-mark typed English part of the Punjab Court Clerk 2026 CBT: 150-word essay, letter, précis and Punjabi to English translation, with time plan and tips."
+description: "Punjab Court Clerk 2026 CBT, 30-mark typed English part: 150-word essay, letter, précis and Punjabi to English translation, with solved samples."
 summary: "The Punjab Court Clerk 2026 CBT has a 30-mark English subjective part, typed on the computer: a 150-word essay (10), a letter (5), a précis (5) and Punjabi to English translation (10). It is checked only if you score at least 33% in General Knowledge, and the CBT alone decides the merit list."
 date: 2026-12-20
 updated: 2026-12-20

@@ -1,7 +1,7 @@
 ---
 title: "DSSSB Delhi District Courts Tier II Descriptive Paper 2026: Essay, Grammar and Translation for SPA, PA and JJA"
 seoTitle: "DSSSB Tier II Descriptive Paper: SPA, PA, JJA"
-description: "DSSSB Advt 04/2026 Tier II explained: 75 marks for SPA and PA, 100 for JJA. Essay, grammar and translation pattern, qualifying marks and a preparation plan."
+description: "DSSSB Advt 04/2026 Tier II: 75 marks for SPA and PA, 100 for JJA. Essay, grammar and translation pattern, solved samples and a preparation plan."
 summary: "Tier II of the DSSSB Delhi District Courts exam (Advt 04/2026) is a descriptive test in English: 75 marks in 90 minutes for SPA and PA, and 100 marks in 120 minutes for JJA, with an essay, grammar and translation. Together with the interview, it decides the final merit list."
 date: 2026-12-20
 updated: 2026-12-20
