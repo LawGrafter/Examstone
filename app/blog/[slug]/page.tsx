@@ -11,6 +11,23 @@ import PostCard from '@/components/PostCard'
 
 export const dynamicParams = false
 
+/** Dark call-to-action box placed inside the article. */
+function InlineCta({ kicker, title, text, cta, link }: { kicker: string; title: string; text: string; cta: string; link?: { href: string; label: string } }) {
+  return (
+    <aside className="post-icta" aria-label="Practise on Examstone">
+      <div>
+        <p className="post-icta-k">{kicker}</p>
+        <p className="post-icta-h">{title}</p>
+        <p className="post-icta-p">{text}</p>
+      </div>
+      <div className="post-icta-a">
+        <a className="btn btn-sun" href={appLink('/signup')}>{cta}</a>
+        {link && <Link className="post-icta-l" href={link.href}>{link.label}</Link>}
+      </div>
+    </aside>
+  )
+}
+
 export function generateStaticParams() {
   return getPosts().map((p) => ({ slug: p.slug }))
 }
@@ -41,6 +58,12 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   const url = `${SITE.url}/blog/${post.slug}/`
   const exam = examOf(post.exam)
   const more = related(post)
+  // Split the body after its second H2 section for the first in-article CTA.
+  const parts = post.html.split(/(?=<h2[ >])/)
+  const cut = Math.min(parts[0].startsWith('<h2') ? 2 : 3, parts.length)
+  const bodyTop = parts.slice(0, cut).join('')
+  const bodyRest = parts.slice(cut).join('')
+  const skillWord = post.skill.split(',')[0].trim().toLowerCase() === 'essay' && post.skill.includes(',') ? 'answers' : post.skill.split(',')[0].trim().toLowerCase()
   const team = { '@type': 'Organization', name: REVIEWER, url: `${SITE.url}/about/`, parentOrganization: { '@id': `${SITE.url}/#org` } }
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -103,7 +126,22 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         <div className="wrap post-grid">
           <article className="post">
             <p className="post-summary"><b>In short:</b> {post.summary}</p>
-            <div className="post-body" dangerouslySetInnerHTML={{ __html: post.html }} />
+            {/* The body is split after its second section so a call to action can sit inside the article. */}
+            <div className="post-body" dangerouslySetInnerHTML={{ __html: bodyTop }} />
+            <InlineCta
+              kicker="Free to start"
+              title={`Write your ${skillWord} and get it marked in a minute`}
+              text={`Examstone marks your answer on the ${exam ? exam.label : 'exam'} scheme and shows exactly what to fix.`}
+              cta="Try it free"
+            />
+            <div className="post-body" dangerouslySetInnerHTML={{ __html: bodyRest }} />
+            <InlineCta
+              kicker={exam ? `${exam.label} ${new Date().getFullYear()}` : 'Practise with feedback'}
+              title="Reading is the first step. Practice decides your marks."
+              text="Write full answers under exam time, get them marked on the official scheme, and track how you improve."
+              cta="Register for free"
+              link={exam ? { href: `/exams/${exam.slug}/`, label: `${exam.label} exam guide` } : undefined}
+            />
 
             {post.faqs.length > 0 && (
               <section className="post-faq" aria-labelledby="faq">

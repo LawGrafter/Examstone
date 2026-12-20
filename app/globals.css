@@ -1450,3 +1450,17 @@ footer{background:#0F1A33;color:#9FADD0;padding:60px 0 34px;font-size:14px}
 .bf button.on i{background:var(--saffron);color:var(--navy)}
 @media (max-width:1020px){.pc-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.pc-list{grid-template-columns:1fr;gap:16px}.bf{flex-wrap:nowrap;overflow-x:auto;margin-inline:-28px;padding:0 28px 4px;scrollbar-width:none}.bf button{flex:none}}
+
+/* In-article calls to action: dark box, light text, saffron button */
+.post-icta{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;margin:34px 0;padding:26px 28px;border-radius:16px;background:var(--navy);color:#fff;border-left:5px solid var(--saffron)}
+.post-icta::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px);background-size:100% 30px;pointer-events:none}
+.post-icta>div{position:relative}
+.post-icta>div:first-child{flex:1 1 320px}
+.post-icta-k{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--saffron);margin:0 0 6px}
+.post-icta-h{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.3;color:#fff;margin:0}
+.post-icta-p{font-size:14.5px;line-height:1.55;color:#C3CDE6;margin:8px 0 0}
+.post-icta-a{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.post-icta-a .btn{white-space:nowrap}
+.post-icta-l{font-size:13.5px;font-weight:500;color:#C3CDE6;text-decoration:underline;text-underline-offset:3px}
+.post-icta-l:hover{color:#fff}
+@media (max-width:640px){.post-icta{padding:22px 20px}.post-icta-a{width:100%}.post-icta-a .btn{width:100%;justify-content:center}}
