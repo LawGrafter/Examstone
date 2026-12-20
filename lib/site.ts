@@ -1,11 +1,11 @@
 /**
  * One place for brand, contact and link settings used across the website.
- * When the app moves to app.examstone.com, change APP_URL only.
+ * appUrl is the practice app (app.examstone.com). Every Log in / Register link uses it.
  */
 export const SITE = {
   name: 'Examstone',
   url: 'https://examstone.com',
-  appUrl: 'https://exam.rapidsteno.com',
+  appUrl: 'https://app.examstone.com',
   legalName: 'Atvicon Technologies',
   gstin: '09BZJPA3758E1ZD',
   email: 'info@rapidsteno.com',

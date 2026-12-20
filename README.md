@@ -1,7 +1,7 @@
 # Examstone website (examstone.com)
 
 Marketing site for Examstone: home page, exam pages, about, contact and policy pages.
-The practice app itself lives in `../rapid-steno-exam` (moving to app.examstone.com later).
+The practice app itself lives in `../rapid-steno-exam` (live at https://app.examstone.com).
 
 ## Run locally
 
@@ -43,4 +43,4 @@ netlify.toml is only used if the site is ever hosted on Netlify again.
 | Styles | `app/globals.css` |
 | Header and footer | `components/Header.tsx`, `components/Footer.tsx` |
 
-When the app moves to app.examstone.com, change `appUrl` in `lib/site.ts`.
+The app address is `appUrl` in `lib/site.ts` (https://app.examstone.com).
